@@ -1,0 +1,418 @@
+/* Soft's layout: Pi's own parts, placed by their data attributes, so leaving the theme puts everything back.
+ *
+ * Everywhere: the composer in one row, the figures' line under it, the messages, the pill tabs.
+ * On a desktop with the sidebar open (`[data-coding-app="desktop"]`): the frame and the panel, the sidebar's head
+ * (mark, New, Search, the things switch) and its foot. Collapsed, the sidebar keeps Pi's compact column.
+ * In the desktop apps, which draw a title bar of their own, all of it stands below that bar. */
+
+/* ---- The composer: +, the text and Send in one row, on a raised field ---- */
+
+:root[data-soft-theme] [data-composer-field] {
+	--composer-radius: 1.125rem;
+
+	flex-flow: row wrap;
+	align-items: flex-end;
+	padding: 0.5625rem 0.75rem;
+	border: 1px solid light-dark(#e3e3e5, #38383c);
+	border-radius: 1.125rem;
+	background: light-dark(#ffffff, #262629);
+	box-shadow: 0 1px 3px rgb(0 0 0 / 0.05);
+}
+
+:root[data-soft-theme] [data-composer-field]:is(:hover, [data-pressed]):not([data-disabled]) {
+	background: light-dark(#ffffff, #262629);
+}
+
+:root[data-soft-theme] [data-composer-field]:focus-within {
+	border-color: light-dark(#d0d0d4, #4a4a50);
+}
+
+:root[data-soft-theme] [data-composer-field] > :has([role="textbox"]) {
+	flex: 1 1 8rem;
+	min-inline-size: 0;
+	margin-inline: 0;
+}
+
+:root[data-soft-theme] [data-composer-field] [role="textbox"] {
+	font: var(--semantic-typography-prose-primary);
+}
+
+/* The buttons' own row goes: + before the text, everything else after it. */
+:root[data-soft-theme] [data-composer-field] > :has(> [data-composer-attach]) {
+	display: contents;
+}
+
+:root[data-soft-theme] [data-composer-attach] {
+	order: -1;
+	margin-inline-end: 0;
+}
+
+:root[data-soft-theme] [data-composer-field] :is([data-composer-attach], [data-composer-send]) {
+	margin-block-end: 0.125rem;
+}
+
+:root[data-soft-theme] [data-composer-send] {
+	color: var(--semantic-color-text-secondary);
+}
+
+:root[data-soft-theme] [data-composer]:not([data-empty]) [data-composer-send]:not([data-disabled]) {
+	color: var(--semantic-color-text-link);
+}
+
+/* Under it: where the session works, the model, then the figures at the end. */
+:root[data-soft-theme] [data-composer-footer] > :has(> [data-composer-figures]) {
+	display: contents;
+}
+
+:root[data-soft-theme] [data-composer-footer] [data-sessions-location] {
+	order: -1;
+	align-self: center;
+}
+
+:root[data-soft-theme] [data-composer-figures] {
+	margin-inline-start: auto;
+}
+
+:root[data-soft-theme] [data-composer-footer] [data-error-line] {
+	order: 1;
+}
+
+:root[data-soft-theme] [data-figure="context"] [role="meter"][data-semantic="neutral"] > span > span {
+	background: light-dark(#5f5bd3, #8d89f0);
+}
+
+/* ---- The transcript ---- */
+
+:root[data-soft-theme] [data-transcript-user] > :first-child {
+	border-radius: var(--semantic-dimension-radius-large);
+	font: var(--semantic-typography-prose-primary);
+}
+
+:root[data-soft-theme] [data-transcript-markdown] [data-variant="block"] {
+	border-radius: var(--semantic-dimension-radius-medium);
+}
+
+/* ---- Tabs: pills in a track; a line only between two that are neither in use nor hovered ---- */
+
+:root[data-soft-theme] [data-pane-tabs][data-pane-tabs][data-pane-tabs] {
+	align-items: center;
+	box-sizing: border-box;
+	padding-block: 0.4375rem;
+	padding-left: calc(var(--band-clear-left, 0px) + 0.5rem);
+	background: none;
+}
+
+:root[data-soft-theme] [data-pane-tabs] [role="tablist"] {
+	align-items: center;
+	padding: 1px;
+	border-radius: 100rem;
+	background: var(--soft-track);
+}
+
+:root[data-soft-theme] [data-pane-tab] {
+	block-size: 1.875rem;
+	border-radius: 100rem;
+}
+
+:root[data-soft-theme] [data-pane-tab]::before {
+	inset: 25% 0 25% auto;
+	border: 0;
+}
+
+:root[data-soft-theme]
+	[data-pane-tab]:not([data-active], :hover):has(+ [data-pane-tab]:not([data-active], :hover))::before {
+	border-inline-end: 1px solid light-dark(#cdcdd1, #4a4a50);
+}
+
+:root[data-soft-theme] [data-pane-tab][data-active] {
+	background: var(--soft-resting);
+}
+
+:root[data-soft-theme] [data-pane-tabs][data-focused] [data-pane-tab][data-active] {
+	background: var(--soft-raised);
+	box-shadow: 0 0 0 1px light-dark(#e0e0e2, #434348);
+}
+
+:root[data-soft-theme] [data-pane-tab] [role="tab"] > span:has(> svg) {
+	place-content: center;
+	padding: 0.125rem 0.25rem;
+	border-radius: 0.3125rem;
+	background: light-dark(#1f1f210d, #ececee14);
+}
+
+/* ---- The frame and the panel ---- */
+
+:root[data-soft-theme] [data-coding-app="desktop"] {
+	background: var(--soft-frame);
+}
+
+:root[data-soft-theme] [data-coding-app="desktop"] > main {
+	overflow: clip;
+	margin-block: 1px 0.25rem;
+	margin-inline-end: 0.25rem;
+	border-radius: 0.875rem;
+	background: var(--semantic-color-background-canvas);
+	box-shadow: 0 0 0 1px light-dark(#e2e2e3, #2a2a2d);
+}
+
+:root[data-soft-theme] [data-frame][data-bar="row"] {
+	--row-height: 2.875rem;
+}
+
+:root[data-soft-theme] [data-coding-sidebar] {
+	--semantic-color-background-canvas: var(--soft-frame);
+	--semantic-color-background-surface: var(--soft-frame);
+
+	background: var(--soft-frame);
+	border-color: transparent;
+}
+
+:root[data-soft-theme] [data-coding-splitter]:not(:hover, :focus-visible) {
+	background: transparent;
+}
+
+/* ---- The open sidebar ---- */
+
+:root[data-soft-theme] [data-coding-sidebar]:not([data-collapsed]) {
+	--soft-head: 3rem;
+	--semantic-typography-ui-secondary: var(--semantic-typography-ui-primary);
+
+	position: relative;
+	padding-block-end: 0.625rem;
+}
+
+/* Its head stays while the list scrolls under it. */
+:root[data-soft-theme] [data-coding-sidebar]:not([data-collapsed]) > :has([data-coding-rail-scroll]) {
+	padding-block-start: 0;
+}
+
+:root[data-soft-theme] [data-coding-sidebar]:not([data-collapsed]) [data-coding-title-row] {
+	block-size: 0;
+}
+
+:root[data-soft-theme] [data-coding-sidebar]:not([data-collapsed]) [data-coding-rail-scroll] {
+	scroll-padding-block-start: calc(var(--soft-head) + 5.25rem);
+}
+
+:root[data-soft-theme] [data-coding-sidebar]:not([data-collapsed]) [data-coding-rail-actions] {
+	--app-region: drag;
+
+	position: sticky;
+	inset-block-start: 0;
+	z-index: 2;
+	padding-block-start: calc((var(--soft-head) - 2rem) / 2);
+	background: var(--soft-frame);
+}
+
+/* The list's heading, the things switch at its end. */
+:root[data-soft-theme] [data-coding-sidebar]:not([data-collapsed]) [data-coding-rail-actions]::after {
+	order: 3;
+	margin-block-start: 0.625rem;
+	padding-inline-start: var(--rail-row-start);
+	color: var(--semantic-color-text-secondary);
+	content: var(--soft-workspace, "Workspace");
+	line-height: 1.75rem;
+}
+
+/* New: a raised button in two parts at the head's end. */
+:root[data-soft-theme]
+	[data-coding-sidebar]:not([data-collapsed])
+	[data-coding-rail-actions]
+	> :has(> [data-coding-new]) {
+	order: 1;
+	align-self: flex-end;
+	overflow: clip;
+	box-sizing: border-box;
+	block-size: 2rem;
+	padding: 0;
+	border: 1px solid light-dark(#e3e3e5, #3c3c41);
+	border-radius: 0.5625rem;
+	background: var(--soft-raised);
+	color: var(--semantic-color-text-primary);
+}
+
+:root[data-soft-theme] [data-coding-sidebar]:not([data-collapsed]) [data-coding-new] {
+	flex: none;
+	align-self: stretch;
+	padding-inline: 0.5625rem 0.75rem;
+	border-radius: 0;
+	color: var(--semantic-color-text-primary);
+	gap: 0.375rem;
+}
+
+:root[data-soft-theme] [data-coding-sidebar]:not([data-collapsed]) [data-coding-new] + [data-icon-button] {
+	align-self: stretch;
+	block-size: auto;
+	inline-size: 1.875rem;
+	margin: 0;
+	border-inline-start: 1px solid light-dark(#e9e9ea, #3c3c41);
+	border-radius: 0;
+	opacity: 1;
+}
+
+:root[data-soft-theme] [data-coding-sidebar]:not([data-collapsed]) [data-coding-new] + [data-icon-button] > svg {
+	background: currentColor;
+	clip-path: polygon(24% 40%, 31% 33%, 50% 52%, 69% 33%, 76% 40%, 50% 66%);
+}
+
+:root[data-soft-theme] [data-coding-sidebar]:not([data-collapsed]) [data-coding-new] + [data-icon-button] > svg > path {
+	visibility: hidden;
+}
+
+/* Search: a field's look. */
+:root[data-soft-theme] [data-coding-sidebar]:not([data-collapsed]) [data-command-menu-button] {
+	order: 2;
+	block-size: 2rem;
+	margin-block-start: calc((var(--soft-head) - 2rem) / 2);
+	border-radius: 0.5625rem;
+	background: var(--soft-field);
+	color: var(--semantic-color-text-secondary);
+}
+
+:root[data-soft-theme] [data-coding-sidebar]:not([data-collapsed]) [data-coding-rail-actions] > [data-coding-new] ~ * {
+	order: 4;
+}
+
+/* The mark, home, at the head's start. */
+:root[data-soft-theme] [data-coding-sidebar]:not([data-collapsed]) [data-coding-pi-mark] {
+	position: absolute;
+	inset-block-start: calc((var(--soft-head) - 1.5rem) / 2);
+	inset-inline-start: 1rem;
+	z-index: 3;
+	display: flex;
+	align-items: center;
+	inline-size: auto;
+	gap: 0.4375rem;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-heading-app-6);
+	text-decoration: none;
+}
+
+:root[data-soft-theme] [data-coding-sidebar]:not([data-collapsed]) [data-coding-pi-mark]::after {
+	content: "Roam";
+}
+
+/* The things switch, named by what it shows. */
+:root[data-soft-theme] [data-coding-sidebar]:not([data-collapsed]) [data-coding-things-switch] {
+	position: absolute;
+	inset-block-start: calc(var(--soft-head) + 2.75rem);
+	inset-inline-end: 0.875rem;
+	z-index: 3;
+	flex-direction: row-reverse;
+	inline-size: auto;
+	padding-inline: 0.375rem;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-primary);
+	gap: 0.5rem;
+}
+
+:root[data-soft-theme] [data-coding-sidebar]:not([data-collapsed]) [data-coding-things-switch]::before {
+	inline-size: 100%;
+}
+
+:root[data-soft-theme] [data-coding-sidebar] [data-coding-things-switch="none"]::after {
+	content: var(--soft-things-none, "Sessions");
+}
+
+:root[data-soft-theme] [data-coding-sidebar] [data-coding-things-switch="content"]::after {
+	content: var(--soft-things-content, "Things");
+}
+
+:root[data-soft-theme] [data-coding-sidebar] [data-coding-things-switch="all"]::after {
+	content: var(--soft-things-all, "All things");
+}
+
+:root[data-soft-theme] [data-coding-sidebar][data-collapsed] [data-coding-things-switch]::after {
+	content: none;
+}
+
+/* A rail with tabs of its own (the Threads plugin's: Threads, Projects): they take the heading's place and stay with the
+ * head; the things switch stands at their end, only over the project tree, which is all it changes. */
+:root[data-soft-theme]
+	[data-coding-sidebar]:not([data-collapsed]):has([data-coding-rail] > * > [role="tablist"])
+	[data-coding-rail-actions] {
+	flex-flow: column nowrap;
+}
+
+:root[data-soft-theme]
+	[data-coding-sidebar]:not([data-collapsed]):has([data-coding-rail] > * > [role="tablist"])
+	[data-coding-rail-actions]
+	> * {
+	flex: none;
+}
+
+:root[data-soft-theme]
+	[data-coding-sidebar]:not([data-collapsed]):has([data-coding-rail] > * > [role="tablist"])
+	[data-coding-rail-actions]::after {
+	content: none;
+}
+
+:root[data-soft-theme]
+	[data-coding-sidebar]:not([data-collapsed]):has([data-coding-rail] > * > [role="tablist"])
+	[data-coding-rail]
+	> *
+	> [role="tablist"] {
+	position: sticky;
+	inset-block-start: calc(var(--soft-head) + 2.25rem);
+	z-index: 1;
+	background: var(--soft-frame);
+	box-shadow:
+		-1rem 0 0 var(--soft-frame),
+		1rem 0 0 var(--soft-frame),
+		0 -0.75rem 0 var(--soft-frame);
+}
+
+:root[data-soft-theme]
+	[data-coding-sidebar]:not([data-collapsed]):has([data-coding-rail] > * > [role="tablist"])
+	[data-coding-things-switch] {
+	inset-block-start: calc(var(--soft-head) + 2.625rem);
+}
+
+:root[data-soft-theme]
+	[data-coding-sidebar]:not([data-collapsed]):has([data-coding-rail] > * > [role="tablist"])
+	[data-coding-things-switch]::after {
+	content: none;
+}
+
+:root[data-soft-theme]
+	[data-coding-sidebar]:not([data-collapsed]):has([data-coding-rail] > * > [role="tablist"]):has(
+		[data-threads-group="inbox"]
+	)
+	[data-coding-things-switch] {
+	display: none;
+}
+
+/* The foot: the sidebar's control at the start, Inbox and Settings at the end, no line above. */
+:root[data-soft-theme] [data-coding-sidebar]:not([data-collapsed]) [data-coding-rail-foot] {
+	padding-block-start: 0.5rem;
+	border-block-start: 0;
+}
+
+:root[data-soft-theme] [data-coding-sidebar]:not([data-collapsed]) [data-coding-rail-collapse] {
+	margin-inline-start: 0;
+}
+
+:root[data-soft-theme] [data-account] {
+	color: var(--semantic-color-text-secondary);
+}
+
+/* The desktop apps draw a title bar of their own over the page, its controls (the window's buttons, Back and Forward,
+ * the Pi's switcher) reaching past the sidebar: the bar is part of the frame, and the sidebar and the panel stand below
+ * it. The account and the notices stay at its end. */
+:root[data-soft-theme] [data-frame]:has([data-coding-app="desktop"]) > header:not([data-top-bar="row"]) {
+	border-color: transparent;
+	background: var(--soft-frame);
+}
+
+:root[data-soft-theme] [data-frame]:not([data-bar="row"]) [data-coding-sidebar]:not([data-collapsed]) {
+	--soft-head: 2.5rem;
+}
+
+:root[data-soft-theme] [data-coding-sidebar][data-collapsed] [data-coding-rail-foot] {
+	border-block-start: 0;
+}
+
+/* A phone's tabs: no line over the one in use. */
+:root[data-soft-theme] [data-coding-chip]::before {
+	border-color: transparent;
+}

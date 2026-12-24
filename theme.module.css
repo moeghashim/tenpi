@@ -1,0 +1,118 @@
+/* Cursor's colors on the brand's color tokens: Cursor Light and Cursor Dark as Cursor's agent window draws them, by the
+ * page's own light or dark scheme. The attribute stands twice to win over the brand's `:root[data-color-scheme]` in any
+ * order. Fonts, sizes and shapes: design.module.css. */
+:root[data-tenpi-theme][data-tenpi-theme] {
+	/* Surfaces: the chat on Cursor's chrome, the side bar on its own */
+	--semantic-color-background-canvas: light-dark(#fcfcfc, #141414);
+	--semantic-color-background-surface: light-dark(#f5f5f5, #181818);
+	--semantic-color-background-skeleton: light-dark(#eaeaea, #262626);
+	--semantic-color-background-activity: light-dark(#1c1c1c0a, #f0f0f00a);
+	--semantic-color-background-switch: light-dark(#ababab, #636363);
+	--semantic-color-background-switch-knob: light-dark(#ffffff, #ffffff);
+
+	/* Text: Cursor's primary, and its secondary between 74% and 60% */
+	--semantic-color-text-primary: light-dark(#1c1c1c, #f0f0f0);
+	--semantic-color-text-secondary: light-dark(#686868, #a1a1a1);
+	--semantic-color-text-link: light-dark(#0b6dd3, #7bafe9);
+	--semantic-color-text-information: light-dark(#0b6dd3, #7bafe9);
+	--semantic-color-text-negative: light-dark(#cd2834, #fc6b83);
+	--semantic-color-text-positive: light-dark(#00854a, #70b489);
+	--semantic-color-text-warning: light-dark(#aa6300, #f1b467);
+	--semantic-color-text-on-primary-fill: light-dark(#ffffff, #191c22);
+	--semantic-color-text-on-inverse-fill: light-dark(#ffffff, #181818);
+	--semantic-color-icon-on-selected-fill: light-dark(#ffffff, #191c22);
+	--semantic-color-text-on-secondary-fill: light-dark(#494949, #c4c4c4);
+	--semantic-color-text-on-secondary-fill-information: light-dark(#0b6dd3, #7bafe9);
+	--semantic-color-text-on-secondary-fill-negative: light-dark(#ad1f2a, #fc6b83);
+	--semantic-color-text-on-secondary-fill-positive: light-dark(#00723e, #70b489);
+	--semantic-color-text-on-secondary-fill-warning: light-dark(#905300, #f1b467);
+
+	/* Borders: Cursor's strokes, 20%, 12% and 8% of its text color */
+	--semantic-color-border-primary: light-dark(#ababab, #636363);
+	--semantic-color-border-secondary: light-dark(#e8e8e8, #282828);
+	--semantic-color-border-edge: light-dark(#1c1c1c1f, #f0f0f01f);
+	--semantic-color-border-information: light-dark(#0b6dd3, #599ce7);
+	--semantic-color-border-negative: light-dark(#cd2834, #e34671);
+	--semantic-color-border-positive: light-dark(#00854a, #3fa266);
+	--semantic-color-border-warning: light-dark(#aa6300, #f1b467);
+	--semantic-color-focus-ring: light-dark(#0b6dd3, #599ce7);
+	--semantic-color-focus-ring-negative: light-dark(#cd2834, #e34671);
+	--semantic-color-focus-ring-positive: light-dark(#00854a, #3fa266);
+	--semantic-color-focus-ring-warning: light-dark(#aa6300, #f1b467);
+	--semantic-color-focus-halo: light-dark(#0b6dd366, #599ce766);
+	--semantic-color-focus-halo-negative: light-dark(#cd283466, #e3467166);
+
+	/* Filled controls: hover mixes in 10% of the text color, as Cursor's do */
+	--semantic-color-background-fill-primary: light-dark(#1680f3, #599ce7);
+	--semantic-color-background-fill-primary-hover: light-dark(#1776de, #68a4e8);
+	--semantic-color-background-fill-primary-active: light-dark(#176ecc, #74abe9);
+	--semantic-color-background-fill-primary-information: light-dark(#1680f3, #599ce7);
+	--semantic-color-background-fill-primary-information-hover: light-dark(#1776de, #68a4e8);
+	--semantic-color-background-fill-primary-information-active: light-dark(#176ecc, #74abe9);
+	--semantic-color-background-fill-primary-negative: light-dark(#e72e3b, #fc6b83);
+	--semantic-color-background-fill-primary-negative-hover: light-dark(#d32c38, #fb788e);
+	--semantic-color-background-fill-primary-negative-active: light-dark(#c22b35, #fa8397);
+	--semantic-color-background-fill-primary-positive: light-dark(#00854a, #3fa266);
+	--semantic-color-background-fill-primary-positive-hover: light-dark(#037b45, #51aa74);
+	--semantic-color-background-fill-primary-positive-active: light-dark(#057242, #5fb07f);
+	--semantic-color-background-fill-primary-warning: light-dark(#aa6300, #f1b467);
+	--semantic-color-background-fill-primary-warning-hover: light-dark(#9c5c03, #f1ba75);
+	--semantic-color-background-fill-primary-warning-active: light-dark(#905605, #f1bf80);
+	--semantic-color-background-fill-selected: light-dark(#1680f3, #599ce7);
+	--semantic-color-background-fill-selected-hover: light-dark(#1776de, #68a4e8);
+	--semantic-color-background-fill-selected-active: light-dark(#176ecc, #74abe9);
+	--semantic-color-background-fill-primary-neutral: light-dark(#767676, #989898);
+	--semantic-color-background-fill-primary-neutral-hover: light-dark(#686868, #a5a5a5);
+	--semantic-color-background-fill-primary-neutral-active: light-dark(#5b5b5b, #b2b2b2);
+	--semantic-color-background-fill-inverse: light-dark(#1c1c1c, #f0f0f0);
+	--semantic-color-background-fill-inverse-hover: light-dark(#323232, #dadada);
+	--semantic-color-background-fill-inverse-active: light-dark(#404040, #cdcdcd);
+
+	/* Quiet fills */
+	--semantic-color-background-fill-secondary: light-dark(#efefef, #212121);
+	--semantic-color-background-fill-secondary-hover: light-dark(#e6e6e6, #2a2a2a);
+	--semantic-color-background-fill-secondary-active: light-dark(#dddddd, #333333);
+	--semantic-color-background-fill-secondary-information: light-dark(#e4eef8, #1c242d);
+	--semantic-color-background-fill-secondary-information-hover: light-dark(#dae8f6, #1f2a36);
+	--semantic-color-background-fill-secondary-information-active: light-dark(#d1e2f5, #222f3e);
+	--semantic-color-background-fill-secondary-negative: light-dark(#f7e7e8, #301e21);
+	--semantic-color-background-fill-secondary-negative-hover: light-dark(#f5dee0, #392226);
+	--semantic-color-background-fill-secondary-negative-active: light-dark(#f4d6d8, #42252a);
+	--semantic-color-background-fill-secondary-positive: light-dark(#e3f0ea, #1f2722);
+	--semantic-color-background-fill-secondary-positive-hover: light-dark(#d9ebe3, #232e27);
+	--semantic-color-background-fill-secondary-positive-active: light-dark(#cfe7dc, #26342b);
+	--semantic-color-background-fill-secondary-warning: light-dark(#f4ede3, #2f271e);
+	--semantic-color-background-fill-secondary-warning-hover: light-dark(#f1e7d9, #372e21);
+	--semantic-color-background-fill-secondary-warning-active: light-dark(#ede0cf, #403425);
+	--semantic-color-background-fill-ghost-hover: light-dark(#1c1c1c0f, #f0f0f00f);
+	--semantic-color-background-fill-ghost-active: light-dark(#1c1c1c14, #f0f0f014);
+	--semantic-color-background-fill-ghost-neutral-hover: light-dark(#1c1c1c0f, #f0f0f00f);
+	--semantic-color-background-fill-ghost-neutral-active: light-dark(#1c1c1c14, #f0f0f014);
+	--semantic-color-background-fill-ghost-information-hover: light-dark(#0b6dd314, #599ce714);
+	--semantic-color-background-fill-ghost-information-active: light-dark(#0b6dd324, #599ce724);
+	--semantic-color-background-fill-ghost-negative-hover: light-dark(#cd283414, #e3467114);
+	--semantic-color-background-fill-ghost-negative-active: light-dark(#cd283424, #e3467124);
+	--semantic-color-background-fill-ghost-positive-hover: light-dark(#00854a14, #3fa26614);
+	--semantic-color-background-fill-ghost-positive-active: light-dark(#00854a24, #3fa26624);
+	--semantic-color-background-fill-ghost-warning-hover: light-dark(#aa630014, #f1b46714);
+	--semantic-color-background-fill-ghost-warning-active: light-dark(#aa630024, #f1b46724);
+
+	/* Code: the agent window's syntax colors */
+	--semantic-color-text-code: light-dark(#141414, #d6d6dd);
+	--semantic-color-text-code-comment: light-dark(#696969, #808080);
+	--semantic-color-text-code-punctuation: light-dark(#141414, #d6d6dd);
+	--semantic-color-text-code-keyword: light-dark(#a30034, #82d2ce);
+	--semantic-color-text-code-string: light-dark(#7565cc, #e394dc);
+	--semantic-color-text-code-number: light-dark(#92156a, #ebc88c);
+	--semantic-color-text-code-function: light-dark(#cd4500, #efb080);
+	--semantic-color-text-code-type: light-dark(#005293, #f8c762);
+	--semantic-color-text-code-variable: light-dark(#141414, #d6d6dd);
+
+	/* People's names */
+	--semantic-color-text-message-sender-1: light-dark(#0b6dd3, #7bafe9);
+	--semantic-color-text-message-sender-2: light-dark(#cd2834, #fc6b83);
+	--semantic-color-text-message-sender-3: light-dark(#00854a, #3fa266);
+	--semantic-color-text-message-sender-4: light-dark(#7547d0, #9386f2);
+	--semantic-color-text-message-sender-5: light-dark(#008273, #81a1c1);
+	--semantic-color-text-message-sender-6: light-dark(#aa6300, #f1b467);
+}

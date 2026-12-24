@@ -1,0 +1,22 @@
+/* The composer's field reads as one text box: the text pointer all over it but on its buttons (composer-press.ts puts
+ * the cursor in for a press there). */
+
+:root:is([data-tenpi-theme], [data-soft-theme]) [data-composer-field]:not([data-disabled]) {
+	cursor: text;
+}
+
+:root:is([data-tenpi-theme], [data-soft-theme])
+	[data-composer-field]
+	:is(button, a, [role="button"], [role="combobox"]) {
+	cursor: pointer;
+}
+
+:root:is([data-tenpi-theme], [data-soft-theme]) [data-composer-field] :is(button, [role="button"])[data-disabled] {
+	cursor: default;
+}
+
+/* Writing, the hint steps back from the cursor. */
+:root:is([data-tenpi-theme], [data-soft-theme]) [data-composer-field] [role="textbox"][data-empty]:focus::before {
+	opacity: 0.6;
+	transform: translateX(3px);
+}

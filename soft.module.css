@@ -1,0 +1,158 @@
+/* Soft: a light panel with round corners floating on a quiet frame, pill tabs, one indigo accent. The tokens here;
+ * the layout in soft-layout.module.css. The attribute stands twice to win over the brand's in any order. */
+:root[data-soft-theme][data-soft-theme] {
+	/* Surfaces */
+	--semantic-color-background-canvas: light-dark(#f9f9f9, #1d1d1f);
+	--semantic-color-background-surface: light-dark(#f9f9f9, #1d1d1f);
+	--semantic-color-background-skeleton: light-dark(#e4e4e6, #2f2f33);
+	--semantic-color-background-activity: light-dark(#1f1f210a, #ececee0a);
+	--semantic-color-background-switch: light-dark(#8d8d92, #6c6c72);
+	--semantic-color-background-switch-knob: light-dark(#ffffff, #ffffff);
+
+	/* Text */
+	--semantic-color-text-primary: light-dark(#1f1f21, #ececee);
+	--semantic-color-text-secondary: light-dark(#5f5f62, #a1a1a6);
+	--semantic-color-text-link: light-dark(#504bc4, #a5a2f5);
+	--semantic-color-text-information: light-dark(#504bc4, #a5a2f5);
+	--semantic-color-text-negative: light-dark(#c02b3a, #ff8a93);
+	--semantic-color-text-positive: light-dark(#1b7a48, #6fcf97);
+	--semantic-color-text-warning: light-dark(#8a5a00, #f0bd6b);
+	--semantic-color-text-on-primary-fill: light-dark(#ffffff, #ffffff);
+	--semantic-color-text-on-inverse-fill: light-dark(#ffffff, #1d1d1f);
+	--semantic-color-icon-on-selected-fill: light-dark(#ffffff, #ffffff);
+	--semantic-color-text-on-secondary-fill: light-dark(#48484b, #d4d4d8);
+	--semantic-color-text-on-secondary-fill-information: light-dark(#4540b0, #bdbbfa);
+	--semantic-color-text-on-secondary-fill-negative: light-dark(#a62431, #ffa3aa);
+	--semantic-color-text-on-secondary-fill-positive: light-dark(#166640, #8fdcb0);
+	--semantic-color-text-on-secondary-fill-warning: light-dark(#744b00, #f4cc8a);
+
+	/* Lines and focus */
+	--semantic-color-border-primary: light-dark(#98989d, #6c6c72);
+	--semantic-color-border-secondary: light-dark(#e9e9ea, #2d2d30);
+	--semantic-color-border-edge: light-dark(#1f1f2114, #ececee1a);
+	--semantic-color-border-information: light-dark(#5f5bd3, #8d89f0);
+	--semantic-color-border-negative: light-dark(#d43f4e, #f0707b);
+	--semantic-color-border-positive: light-dark(#2a9a5f, #58bd84);
+	--semantic-color-border-warning: light-dark(#b77a10, #d9a24a);
+	--semantic-color-focus-ring: light-dark(#5f5bd3, #8d89f0);
+	--semantic-color-focus-halo: light-dark(#5f5bd359, #8d89f080);
+
+	/* Fills */
+	--semantic-color-background-fill-primary: light-dark(#5f5bd3, #625edb);
+	--semantic-color-background-fill-primary-hover: light-dark(#544fc8, #6f6be4);
+	--semantic-color-background-fill-primary-active: light-dark(#4a45ba, #7c78ec);
+	--semantic-color-background-fill-primary-information: light-dark(#5f5bd3, #625edb);
+	--semantic-color-background-fill-primary-information-hover: light-dark(#544fc8, #6f6be4);
+	--semantic-color-background-fill-primary-information-active: light-dark(#4a45ba, #7c78ec);
+	--semantic-color-background-fill-selected: light-dark(#5f5bd3, #625edb);
+	--semantic-color-background-fill-selected-hover: light-dark(#544fc8, #6f6be4);
+	--semantic-color-background-fill-selected-active: light-dark(#4a45ba, #7c78ec);
+	--semantic-color-background-fill-primary-neutral: light-dark(#6a6a6e, #6c6c72);
+	--semantic-color-background-fill-primary-neutral-hover: light-dark(#5e5e62, #77777d);
+	--semantic-color-background-fill-primary-neutral-active: light-dark(#525256, #828288);
+	--semantic-color-background-fill-primary-negative: light-dark(#c93343, #cf3f4e);
+	--semantic-color-background-fill-primary-negative-hover: light-dark(#b82c3b, #d94c5a);
+	--semantic-color-background-fill-primary-negative-active: light-dark(#a62634, #e25967);
+	--semantic-color-background-fill-primary-positive: light-dark(#1f8550, #23834f);
+	--semantic-color-background-fill-primary-positive-hover: light-dark(#1a7446, #298f58);
+	--semantic-color-background-fill-primary-positive-active: light-dark(#16643c, #2f9b61);
+	--semantic-color-background-fill-primary-warning: light-dark(#8f5f04, #94640c);
+	--semantic-color-background-fill-primary-warning-hover: light-dark(#7f5400, #a06e14);
+	--semantic-color-background-fill-primary-warning-active: light-dark(#6f4900, #ab781c);
+	--semantic-color-background-fill-inverse: light-dark(#1f1f21, #ececee);
+	--semantic-color-background-fill-inverse-hover: light-dark(#333336, #dcdcdf);
+	--semantic-color-background-fill-inverse-active: light-dark(#444448, #ccccd0);
+	--semantic-color-background-fill-secondary: light-dark(#ececee, #2a2a2d);
+	--semantic-color-background-fill-secondary-hover: light-dark(#e5e5e7, #313135);
+	--semantic-color-background-fill-secondary-active: light-dark(#dededf, #39393e);
+	--semantic-color-background-fill-secondary-information: light-dark(#ebebfa, #28274a);
+	--semantic-color-background-fill-secondary-information-hover: light-dark(#e1e1f7, #302f58);
+	--semantic-color-background-fill-secondary-information-active: light-dark(#d7d6f3, #383766);
+	--semantic-color-background-fill-secondary-negative: light-dark(#fbe9eb, #3b2024);
+	--semantic-color-background-fill-secondary-negative-hover: light-dark(#f7dde0, #48272c);
+	--semantic-color-background-fill-secondary-negative-active: light-dark(#f3d1d5, #552e34);
+	--semantic-color-background-fill-secondary-positive: light-dark(#e4f3ea, #1b3226);
+	--semantic-color-background-fill-secondary-positive-hover: light-dark(#d7eddf, #213e2f);
+	--semantic-color-background-fill-secondary-positive-active: light-dark(#cae7d5, #274a38);
+	--semantic-color-background-fill-secondary-warning: light-dark(#f8eeda, #382b16);
+	--semantic-color-background-fill-secondary-warning-hover: light-dark(#f3e4c6, #45351c);
+	--semantic-color-background-fill-secondary-warning-active: light-dark(#eedab2, #523f22);
+	--semantic-color-background-fill-ghost-hover: light-dark(#1f1f210d, #ececee12);
+	--semantic-color-background-fill-ghost-active: light-dark(#1f1f2114, #ececee1c);
+	--semantic-color-background-fill-ghost-neutral-hover: light-dark(#1f1f210d, #ececee12);
+	--semantic-color-background-fill-ghost-neutral-active: light-dark(#1f1f2114, #ececee1c);
+
+	/* Code */
+	--semantic-color-text-code: light-dark(#2b2b2e, #dcdce0);
+	--semantic-color-text-code-comment: light-dark(#6b6b70, #929298);
+	--semantic-color-text-code-punctuation: light-dark(#5c5c5e, #a1a1a6);
+	--semantic-color-text-code-keyword: light-dark(#544fc8, #a5a2f5);
+	--semantic-color-text-code-string: light-dark(#a33a2e, #f0a090);
+	--semantic-color-text-code-number: light-dark(#1b7a48, #7fd3a3);
+	--semantic-color-text-code-function: light-dark(#7f5400, #ecc277);
+	--semantic-color-text-code-type: light-dark(#7a3f9d, #d3a4ee);
+	--semantic-color-text-code-variable: light-dark(#1b5f8a, #8cc4ea);
+
+	/* Type: the system's font, 14/20 in the interface, 15/24 in the chat; code keeps Pi's own */
+	--semantic-font-family-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+	--semantic-font-family-prose: var(--semantic-font-family-ui);
+	--semantic-typography-ui-primary-font-size: 0.875rem;
+	--semantic-typography-ui-primary-line-height: 1.428571;
+	--semantic-typography-ui-label-font-size: 0.875rem;
+	--semantic-typography-ui-label-line-height: 1.428571;
+	--semantic-typography-ui-lead-font-size: 0.9375rem;
+	--semantic-typography-ui-lead-line-height: 1.6;
+	--semantic-typography-ui-secondary-font-size: 0.8125rem;
+	--semantic-typography-ui-secondary-line-height: 1.384615;
+	--semantic-typography-ui-tertiary-font-size: 0.75rem;
+	--semantic-typography-ui-tertiary-font-weight: 400;
+	--semantic-typography-prose-primary-font-size: 0.9375rem;
+	--semantic-typography-prose-primary-line-height: 1.6;
+	--semantic-typography-prose-secondary-font-size: 0.875rem;
+	--semantic-typography-code-primary-font-size: 0.8125rem;
+	--semantic-typography-code-secondary-font-size: 0.8125rem;
+	--semantic-typography-heading-app-1-font-size: 1.625rem;
+	--semantic-typography-heading-app-1-font-weight: 600;
+	--semantic-typography-heading-app-2-font-size: 1.5rem;
+	--semantic-typography-heading-app-2-font-weight: 600;
+	--semantic-typography-heading-app-3-font-size: 1.375rem;
+	--semantic-typography-heading-app-3-font-weight: 600;
+	--semantic-typography-heading-app-4-font-size: 1.1875rem;
+	--semantic-typography-heading-app-4-font-weight: 600;
+	--semantic-typography-heading-app-5-font-size: 1.0625rem;
+	--semantic-typography-heading-app-5-font-weight: 600;
+	--semantic-typography-heading-app-6-font-size: 0.9375rem;
+	--semantic-typography-heading-app-6-font-weight: 600;
+
+	/* Corners */
+	--semantic-dimension-radius-small: 0.4375rem;
+	--semantic-dimension-radius-medium: 0.625rem;
+	--semantic-dimension-radius-large: 0.875rem;
+	--semantic-shadow-popup: 0 0.25rem 1.25rem rgb(0 0 0 / 0.14), 0 0.0625rem 0.1875rem rgb(0 0 0 / 0.1);
+
+	/* The theme's own: the frame around the panel, what is raised on it, the search field, the tabs' track */
+	--soft-frame: light-dark(#efefef, #151516);
+	--soft-raised: light-dark(#ffffff, #2f2f33);
+	--soft-field: light-dark(#e5e5e7, #242427);
+	--soft-track: light-dark(#eaeaec, #29292c);
+	--soft-resting: light-dark(#f4f4f5, #38383c);
+
+	-webkit-font-smoothing: antialiased;
+}
+
+@media (width >= 48rem) and (any-pointer: fine) {
+	:root[data-soft-theme][data-soft-theme] {
+		--semantic-dimension-size-icon: 1rem;
+		--semantic-dimension-size-medium: 1.75rem;
+		--semantic-dimension-size-top-navigation: 2.875rem;
+	}
+}
+
+/* Menus and dialogs are raised. */
+:root[data-soft-theme] :is([role="menu"], [role="listbox"], [role="dialog"], [role="alertdialog"]) {
+	--semantic-color-background-canvas: light-dark(#ffffff, #262629);
+	--semantic-color-background-surface: light-dark(#ffffff, #262629);
+	--semantic-color-border-secondary: light-dark(#ececee, #37373b);
+
+	border-radius: var(--semantic-dimension-radius-large);
+}

@@ -1,0 +1,42 @@
+/* A run of the agent's steps ("Read 2 files, ran 4 commands · 9 steps") as what it is, a button that opens them: a
+ * bordered card in the column, its words readable, its chevron clear. In Tenpi's and Soft's looks alike; scrolling
+ * over it moves the chat (activity-scroll.ts). */
+
+:root:is([data-tenpi-theme], [data-soft-theme]) [data-transcript-activity] {
+	padding-inline: 0.75rem 0.625rem;
+	color: color-mix(in oklab, var(--semantic-color-text-primary) 82%, var(--semantic-color-background-canvas));
+}
+
+:root:is([data-tenpi-theme], [data-soft-theme]) [data-transcript-activity]::before {
+	inset-block: 0.1875rem;
+	inset-inline: 0;
+	box-sizing: border-box;
+	border: 1px solid light-dark(#dedee1, #3a3a3e);
+	border-radius: 0.5625rem;
+	background-color: light-dark(#ffffff, #242426);
+}
+
+@media (hover: hover) {
+	:root:is([data-tenpi-theme], [data-soft-theme]) [data-transcript-activity]:hover {
+		color: var(--semantic-color-text-primary);
+	}
+
+	:root:is([data-tenpi-theme], [data-soft-theme]) [data-transcript-activity]:hover::before {
+		border-color: light-dark(#c4c4c9, #55555b);
+		background-color: light-dark(#f4f4f5, #2c2c2f);
+	}
+}
+
+:root:is([data-tenpi-theme], [data-soft-theme]) [data-transcript-activity]:is(:active, [aria-expanded="true"])::before {
+	border-color: light-dark(#b4b4ba, #64646b);
+	background-color: light-dark(#ececee, #333337);
+}
+
+/* The card's fill lies under its words. */
+:root:is([data-tenpi-theme], [data-soft-theme]) [data-transcript-activity] > * {
+	position: relative;
+}
+
+:root:is([data-tenpi-theme], [data-soft-theme]) [data-transcript-activity] > :last-child > svg {
+	color: var(--semantic-color-text-primary);
+}
