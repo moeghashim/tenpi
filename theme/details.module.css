@@ -32,21 +32,16 @@
 	margin-block: -0.25rem;
 }
 
-/* What people said, in the theme's accent: found at a glance among the answers and the cards of steps. */
-[data-tenpi-theme] {
-	--tenpi-said: light-dark(#dbe9fb, #1e3148);
-	--tenpi-said-edge: light-dark(#a9caf3, #35567d);
-}
-
-[data-soft-theme] {
-	--tenpi-said: light-dark(#e2e1fa, #302f58);
-	--tenpi-said-edge: light-dark(#c0bdf0, #4c4a85);
+/* What people said, in violet: found at a glance among the answers, the cards of steps and the blue of links. */
+:is([data-tenpi-theme], [data-soft-theme]) {
+	--tenpi-said: light-dark(#e6e2fb, #2e2a50);
+	--tenpi-said-edge: light-dark(#c4bbf1, #544c8c);
 }
 
 :root:is([data-tenpi-theme], [data-soft-theme])
 	[data-transcript-user]:is([data-transcript-user="own"], [data-transcript-user="person"])
 	> :first-child {
-	--semantic-color-text-secondary: light-dark(#55585e, #b4b8bf);
+	--semantic-color-text-secondary: light-dark(#58556a, #b7b2cf);
 
 	background: var(--tenpi-said);
 	border: 1px solid var(--tenpi-said-edge);

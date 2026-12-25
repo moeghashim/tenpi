@@ -1,3 +1,9 @@
+## [1.1.2]
+
+### Changed
+
+- What people said is violet in both themes.
+
 ## [1.1.1]
 
 ### Changed
