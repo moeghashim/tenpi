@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "tenpi.agents",
+	"version": "1.0.0",
+	"title": "Tenpi Agents",
+	"description": "The subagents over the message box with their details: what each was asked, what it does now and what came of it."
+}

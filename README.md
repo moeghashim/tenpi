@@ -20,6 +20,9 @@ Safari 27, where Pi can jump to the start ([scroll/README.md](scroll/README.md))
 answers and failures. Below are the agents at work and your earlier sessions. Open it with ⌘K, **Switch app**, and turn on
 **Start Pi here** to start with it. It works with every theme ([pickup/README.md](pickup/README.md)).
 
+**Tenpi Agents** shows, over the message box, what each subagent was asked, what it does now and what came of it
+([agents/README.md](agents/README.md)).
+
 ## Install
 
 In Pi, open Settings, Plugins, **Add plugin**, and paste:
@@ -85,6 +88,7 @@ layout; the colors and type stay.
 | `limits/` | The rings |
 | `scroll/` | Steady scrolling |
 | `pickup/` | The start screen |
+| `agents/` | The subagents in detail |
 
 `pi.ts` names Pi's parts instead of importing them, because Pi's builder refuses the imports ("outside the plugin's
 root") on a Mac where the app starts from `Application Support/Pi` and the folder on disk is `Application Support/pi`.

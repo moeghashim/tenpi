@@ -1,6 +1,6 @@
 # Third-party notices
 
-`limits/` is adapted from, and the ways of naming Pi's parts (`theme/pi.ts`, `pickup/pi.ts`) and redrawing its icons (`theme/redraw-icons.ts`) come from, [i-need-to-pi](https://github.com/Mayhopar/i-need-to-pi):
+`limits/` is adapted from, and the ways of naming Pi's parts (`theme/pi.ts`, `pickup/pi.ts`, `agents/pi.ts`) and redrawing its icons (`theme/redraw-icons.ts`) come from, [i-need-to-pi](https://github.com/Mayhopar/i-need-to-pi):
 
 MIT License
 
@@ -48,11 +48,35 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-`pickup/pi.ts` and `pickup/pi-agent.ts` follow [Threads](https://github.com/dbachelder/pi-roam-threads):
+`pickup/pi.ts`, `pickup/pi-agent.ts`, `agents/pi.ts`, `agents/pi-agent.ts` and `agents/worker.ts` follow [Threads](https://github.com/dbachelder/pi-roam-threads):
 
 MIT License
 
 Copyright (c) 2026 Dan Bachelder
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+The bar and the list in `agents/` follow the ones in Pi Roam's own subagents plugin:
+
+MIT License
+
+Copyright (c) 2026 Earendil Inc.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -118,6 +142,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-The fonts in `theme/fonts/` are [IBM Plex](https://github.com/IBM/plex), Copyright © 2017 IBM Corp. with Reserved Font Name "Plex", unchanged, under the SIL Open Font License 1.1: [theme/fonts/LICENSE.txt](theme/fonts/LICENSE.txt). The robot in `theme/robot.svg` is Lucide's.
+The fonts in `theme/fonts/` are [IBM Plex](https://github.com/IBM/plex), Copyright © 2017 IBM Corp. with Reserved Font Name "Plex", unchanged, under the SIL Open Font License 1.1: [theme/fonts/LICENSE.txt](theme/fonts/LICENSE.txt). The robot in `theme/robot.svg` and `agents/robot.svg` is Lucide's.
 
 The Claude and OpenAI marks belong to their owners. Tenpi is not affiliated with Anthropic, OpenAI or Earendil.

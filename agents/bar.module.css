@@ -1,0 +1,78 @@
+/* The chip over the message box and the card it opens, on Pi's own tokens. The sizes are the Tenpi theme's, which styles
+ * the same parts by their data attributes. */
+
+.bar {
+	display: flex;
+	min-inline-size: 0;
+	/* Where the message box starts: in a wide view it hangs out of the column. */
+	margin-inline: calc(-1 * var(--transcript-composer-hang-inset, 0px));
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.bar .chip {
+	max-inline-size: 100%;
+	border-radius: var(--semantic-dimension-radius-small);
+	font: inherit;
+}
+
+.name {
+	overflow: hidden;
+	color: var(--semantic-color-text-primary);
+	text-overflow: ellipsis;
+}
+
+.chip[data-subagents-summary-state="resting"] .name {
+	color: var(--semantic-color-text-secondary);
+}
+
+.count {
+	flex: none;
+	color: var(--semantic-color-text-secondary);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.count[data-subagents-count="failed"] {
+	color: var(--semantic-color-text-negative);
+}
+
+.count::before {
+	padding-inline: var(--semantic-dimension-space-gap-x-small);
+	color: var(--semantic-color-text-secondary);
+	content: "·" / "";
+}
+
+/* As far over the chip as the chip is over the message box. */
+.place {
+	--gap: calc(var(--semantic-dimension-space-gap-small) + var(--semantic-dimension-space-padding-small));
+
+	padding-block-end: var(--gap);
+}
+
+.card {
+	gap: 0.375rem;
+	inline-size: min(25rem, var(--anchor-width));
+	min-inline-size: min(11rem, var(--available-width));
+	max-inline-size: var(--available-width);
+	max-block-size: min(calc(var(--available-height) - var(--gap)), 34rem);
+	box-sizing: border-box;
+	padding: 0.625rem;
+	overflow: hidden;
+	border-radius: 0.875rem;
+}
+
+.title {
+	flex: none;
+	padding: 0.125rem 0.625rem;
+	font: var(--semantic-typography-ui-label);
+	font-weight: 600;
+}
+
+@media (pointer: coarse) {
+	.chip::after {
+		position: absolute;
+		inset-block: calc((var(--semantic-dimension-size-x-large) - 100%) / -2);
+		inset-inline: 0;
+		content: "";
+	}
+}

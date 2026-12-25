@@ -1,0 +1,142 @@
+/* What an opened row shows, on the line its name starts on. */
+
+.details {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	padding: 0.25rem 0.625rem 0.625rem 3rem;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-secondary);
+	overflow-wrap: anywhere;
+}
+
+.part > p,
+.box > p,
+.details .quiet {
+	margin: 0;
+}
+
+.part h3,
+.facts dt,
+.details .quiet {
+	margin: 0;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+}
+
+.part h3 {
+	margin-block-end: 0.1875rem;
+}
+
+.box {
+	max-block-size: 4lh;
+	overflow: hidden;
+}
+
+.box > p {
+	white-space: pre-wrap;
+}
+
+.box[data-whole] {
+	max-block-size: none;
+}
+
+.box[data-over] {
+	mask-image: linear-gradient(to bottom, #000 calc(100% - 1.5lh), transparent);
+}
+
+/* An answer in the list's own type, with less air than in the chat. */
+.markdown {
+	--semantic-typography-prose-primary-font-family: var(--semantic-typography-ui-secondary-font-family);
+	--semantic-typography-prose-primary-font-size: var(--semantic-typography-ui-secondary-font-size);
+	--semantic-typography-prose-primary-line-height: var(--semantic-typography-ui-secondary-line-height);
+	--semantic-typography-code-primary-font-size: var(--semantic-typography-ui-tertiary-font-size);
+	--semantic-typography-code-secondary-font-size: var(--semantic-typography-ui-tertiary-font-size);
+	--semantic-dimension-space-flow-small: 0.375rem;
+	--semantic-dimension-space-flow-medium: 0.5rem;
+}
+
+.more {
+	position: relative;
+	margin: 0.125rem 0 0 -0.25rem;
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	padding: 0.125rem 0.25rem;
+	background: none;
+	color: var(--semantic-color-text-link);
+	font: var(--semantic-typography-ui-tertiary);
+	cursor: pointer;
+}
+
+.more:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-ring);
+}
+
+.facts {
+	display: flex;
+	flex-direction: column;
+	gap: 0.125rem;
+	margin: 0;
+}
+
+.facts > div {
+	display: grid;
+	grid-template-columns: 4.75rem minmax(0, 1fr);
+	align-items: baseline;
+}
+
+.facts dd {
+	margin: 0;
+	overflow: hidden;
+	font: var(--semantic-typography-ui-tertiary);
+	font-weight: var(--semantic-font-weight-ui-regular);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.375rem;
+}
+
+/* Quiet: the row is read first. */
+.actions > button {
+	position: relative;
+	min-block-size: 1.625rem;
+	border-radius: var(--semantic-dimension-radius-small);
+	padding-inline: 0.5rem;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.actions > [data-agents-open] {
+	box-shadow: inset 0 0 0 1px var(--semantic-color-border-secondary);
+}
+
+@media (hover: hover) {
+	.more:hover {
+		text-decoration: underline;
+	}
+}
+
+@media (pointer: coarse) {
+	.actions > button {
+		min-block-size: 2.25rem;
+		padding-inline: 0.75rem;
+	}
+
+	.actions > button::after {
+		position: absolute;
+		inset-block: calc((var(--semantic-dimension-size-x-large) - 100%) / -2);
+		inset-inline: 0;
+		content: "";
+	}
+
+	.more::after {
+		position: absolute;
+		inset: -0.75rem -0.5rem;
+		content: "";
+	}
+}

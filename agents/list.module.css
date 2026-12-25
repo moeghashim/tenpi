@@ -1,0 +1,122 @@
+/* The list in the card: groups under small names, the archived ones under a line at its foot. */
+
+.list {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: 0.5rem;
+	min-block-size: 0;
+}
+
+.list:focus {
+	outline: none;
+}
+
+/* To the card's edge, so the scrollbar draws beside the rows. */
+.rows {
+	min-block-size: 0;
+	margin-inline-end: -0.625rem;
+	padding-inline-end: 0.625rem;
+	overflow: hidden auto;
+	overscroll-behavior: contain;
+	scroll-padding-block: 0.25rem;
+}
+
+.items {
+	display: flex;
+	flex-direction: column;
+	gap: 0.125rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.group + .group {
+	margin-block-start: 0.625rem;
+}
+
+.head,
+.fold,
+.empty {
+	padding-inline: 0.625rem;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+}
+
+.head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	min-block-size: 1.5rem;
+}
+
+.head > button {
+	position: relative;
+	margin-inline-end: calc(var(--semantic-dimension-space-control-padding-inline-x-small) * -1);
+	color: inherit;
+	font: inherit;
+}
+
+.archived:not(:first-child) {
+	margin-block-start: 0.5rem;
+	border-block-start: 1px solid var(--semantic-color-border-edge);
+	padding-block-start: 0.375rem;
+}
+
+.fold {
+	display: flex;
+	align-items: center;
+	gap: 0.25rem;
+	inline-size: 100%;
+	min-block-size: 1.75rem;
+	margin: 0;
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: none;
+	cursor: pointer;
+}
+
+.fold:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-ring);
+	outline-offset: -2px;
+}
+
+.chevron {
+	inline-size: var(--semantic-dimension-size-icon-small);
+	block-size: var(--semantic-dimension-size-icon-small);
+	transition: rotate var(--semantic-transition-movement-disclosure);
+}
+
+.fold[data-panel-open] .chevron {
+	rotate: 90deg;
+}
+
+.empty {
+	margin: 0;
+	padding-block: 0.375rem;
+	font: var(--semantic-typography-ui-secondary);
+}
+
+@media (hover: hover) {
+	.fold:hover {
+		background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	}
+
+	.fold:hover,
+	.head > button:hover {
+		color: var(--semantic-color-text-primary);
+	}
+}
+
+@media (pointer: coarse) {
+	.fold {
+		min-block-size: var(--semantic-dimension-size-x-large);
+	}
+
+	.head > button::after {
+		position: absolute;
+		inset-block: calc((var(--semantic-dimension-size-x-large) - 100%) / -2);
+		inset-inline: 0;
+		content: "";
+	}
+}
