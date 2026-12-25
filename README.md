@@ -85,3 +85,7 @@ npm run check
 npm test
 npm run test:page
 ```
+
+## License
+
+[MIT](LICENSE). The parts from others keep their own licenses, in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
