@@ -13,6 +13,7 @@ export const messages = tenpiPlugin.messages({
 		thingsNone: "Sessions only",
 		thingsContent: "Things",
 		thingsAll: "All things",
+		notSaved: "Couldn't save your preference. Try again.",
 	},
 	de: {
 		colorTheme: "Farbschema",
@@ -24,5 +25,6 @@ export const messages = tenpiPlugin.messages({
 		thingsNone: "Nur Sitzungen",
 		thingsContent: "Dinge",
 		thingsAll: "Alle Dinge",
+		notSaved: "Deine Einstellung konnte nicht gespeichert werden. Versuch es noch einmal.",
 	},
 });

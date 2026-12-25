@@ -10,11 +10,18 @@ Two themes for [Pi Roam](https://pi.dev/roam), each in light and dark, with a la
 | **Tenpi** | ![Tenpi, light](screenshots/tenpi-light.png) | ![Tenpi, dark](screenshots/tenpi-dark.png) |
 | **Tenpi Soft** | ![Tenpi Soft, light](screenshots/soft-light.png) | ![Tenpi Soft, dark](screenshots/soft-dark.png) |
 
+Beside them comes **Tenpi Limits**: a ring at the sidebar's foot for each Claude and Codex subscription you use in Pi, with
+how much of it is used and when it starts again. It is a plugin of its own, so you can turn it off and keep the themes.
+
 ## Install
 
-```sh
-pi-roam plugin install git:github.com/moeghashim/tenpi
+In Pi, open Settings, Plugins, **Add plugin**, and paste:
+
+```text
+https://github.com/moeghashim/tenpi
 ```
+
+Or in a terminal: `pi-roam plugin install git:github.com/moeghashim/tenpi`.
 
 Then open your settings, Preferences, Appearance, and set **Color theme** to Tenpi or Tenpi Soft. The Theme row beside it
 still chooses System, Light or Dark. Set Color theme back to Pi for Pi's own look, which stays the default.
@@ -23,12 +30,24 @@ still chooses System, Light or Dark. Set Color theme back to Pi for Pi's own loo
 
 With either theme on:
 
+- Pi's icons are thin outlines.
 - The agent's steps show as cards. A click opens them, and scrolling over one moves the chat.
 - A picture you attach shows itself in the message box.
 - A click anywhere in the message box puts the cursor in it.
 - Menus are wider, with roomier rows.
 
+## The rings
+
+A ring fills with the use of your tightest limit, amber from 70% and red from 90%; point at it for all of them. The
+numbers come while an agent runs, at most every three minutes. The request goes only to the account's own provider,
+through addresses neither one documents, so a change of theirs can stop the rings. API keys have no such limits and show
+no ring. More in [limits/README.md](limits/README.md).
+
 ## Credit
+
+The rings, the way the icons are redrawn and the way around a Pi builder bug come from
+[i-need-to-pi](https://github.com/Mayhopar/i-need-to-pi) by [Oleg Mayhopar](https://github.com/Mayhopar). The icons are
+[Lucide](https://lucide.dev)'s. Their licenses are in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 The sidebar in the screenshots, with its Threads and Projects tabs, is
 [Threads](https://github.com/dbachelder/pi-roam-threads) by [Dan Bachelder](https://github.com/dbachelder). It is a
@@ -42,18 +61,20 @@ pi-roam plugin install git:github.com/dbachelder/pi-roam-threads
 
 The chosen theme puts an attribute on `<html>` (`data-tenpi-theme` or `data-soft-theme`) that the stylesheets follow. A
 head script puts it there before the first paint. The stylesheets set Pi's design tokens and place Pi's own parts by
-their data attributes, so nothing of Pi's is replaced. A Pi update that renames an attribute can undo a part of the
+their data attributes; choosing Pi again puts everything back. A Pi update that renames an attribute can undo a part of the
 layout; the colors and type stay.
 
 | Files | What |
 | --- | --- |
-| `theme.module.css`, `design.module.css`, `window.module.css` | Tenpi: colors, type and shapes, the top of the window |
-| `soft.module.css`, `soft-layout.module.css` | Tenpi Soft: colors and type, the layout |
-| `activity*`, `composer-press*`, `menus*`, `thumbnails*` | What both share |
-| `pi-preferences/` | Unchanged copies of Pi Roam's preferences contract (MIT, `pi-preferences/LICENSE`) |
+| `theme/theme*`, `design*`, `window*` | Tenpi: colors, type and shapes, the top of the window |
+| `theme/soft*` | Tenpi Soft: colors and type, the layout |
+| `theme/activity*`, `composer-press*`, `details*`, `menus*`, `thumbnails*` | What both share |
+| `theme/icons.ts`, `redraw-icons.ts` | The icons, by the shape Pi draws |
+| `theme/pi.ts`, `pi.web.ts` | Pi's own parts, by their names |
+| `limits/` | The rings |
 
-The copies in `pi-preferences/` are there because Pi's builder refuses the originals ("outside the plugin's root") on a
-Mac where the app starts from `Application Support/Pi` and the folder on disk is `Application Support/pi`.
+`pi.ts` names Pi's parts instead of importing them, because Pi's builder refuses the imports ("outside the plugin's
+root") on a Mac where the app starts from `Application Support/Pi` and the folder on disk is `Application Support/pi`.
 
 ## Develop
 
@@ -61,5 +82,6 @@ Mac where the app starts from `Application Support/Pi` and the folder on disk is
 npm install --ignore-scripts
 npm run format
 npm run check
+npm test
 npm run test:page
 ```

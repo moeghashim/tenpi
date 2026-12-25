@@ -2,7 +2,7 @@
 
 import { defineFacet } from "@earendil-works/pi-roam/v1";
 import { PageHeadScripts } from "@earendil-works/pi-roam/v1/server";
-import { Preferences } from "./pi-preferences/contract.server.ts";
+import { Preferences } from "./pi.ts";
 import { ColorTheme } from "./preferences.ts";
 import { HEAD_SCRIPT } from "./remembered.ts";
 

@@ -1,18 +1,21 @@
 // The color theme on the page: what applies it, and its row in the person's settings.
 
+import { invalid } from "@earendil-works/pi-roam/v1";
 import { useHeld, useMessages } from "@earendil-works/pi-roam/v1/web";
 import { useLayoutEffect, useState } from "react";
 import { scrollPastActivity } from "./activity-scroll.ts";
 import { pressWritesInComposer } from "./composer-press.ts";
 import { messages } from "./messages.ts";
-import { MyPreferences, readPreferenceValue } from "./pi-preferences/contract.ts";
-import { PreferenceChoice, type PreferenceControlProps, usePreference } from "./pi-preferences/contract.web.ts";
+import { MyPreferences, preferenceValue } from "./pi.ts";
+import { PreferenceChoice, type PreferenceControlProps } from "./pi.web.ts";
 import { ColorTheme, type ColorThemeValue } from "./preferences.ts";
+import { redrawIcons } from "./redraw-icons.ts";
 import { ATTRIBUTES, remember, remembered } from "./remembered.ts";
 import { showThumbnails } from "./thumbnails.ts";
 import "./activity.module.css";
 import "./composer-press.module.css";
 import "./design.module.css";
+import "./details.module.css";
 import "./menus.module.css";
 import "./soft.module.css";
 import "./soft-layout.module.css";
@@ -26,7 +29,7 @@ const CURRENT = ["current"] as const;
 export function ColorThemeHold() {
 	const hold = useHeld(MyPreferences, { key: ColorTheme.name }, CURRENT);
 	const current = hold.kind === "ready" ? hold.held.data.current : undefined;
-	const live = current === undefined ? undefined : readPreferenceValue(ColorTheme, current);
+	const live = current === undefined ? undefined : preferenceValue(ColorTheme, current);
 	const [known, setKnown] = useState<ColorThemeValue>(remembered);
 	if (live !== undefined && live !== known) setKnown(live);
 	const theme = live ?? known;
@@ -47,6 +50,8 @@ export function ColorThemeHold() {
 	useLayoutEffect(() => (theme === "pi" ? undefined : scrollPastActivity()), [theme]);
 	useLayoutEffect(() => (theme === "pi" ? undefined : pressWritesInComposer()), [theme]);
 	useLayoutEffect(() => (theme === "pi" ? undefined : showThumbnails()), [theme]);
+	const drawn = theme !== "pi";
+	useLayoutEffect(() => (drawn ? redrawIcons() : undefined), [drawn]);
 	const { t } = useMessages(messages);
 	// The words Soft's stylesheet draws, in the person's language.
 	useLayoutEffect(() => {
@@ -78,11 +83,17 @@ function announce(root: HTMLElement): void {
 
 /** The color theme's row: Pi, Tenpi or Tenpi Soft, saved at once. */
 export function ColorThemePicker(named: PreferenceControlProps) {
-	const [theme, set] = usePreference(ColorTheme);
+	const hold = useHeld(MyPreferences, { key: ColorTheme.name }, CURRENT);
+	const held = hold.kind === "ready" ? hold.held : undefined;
+	const theme = held === undefined ? remembered() : preferenceValue(ColorTheme, held.data.current);
 	const { t } = useMessages(messages);
 	return (
 		<PreferenceChoice
-			onPick={set}
+			onPick={async (value, ctx) => {
+				if (held === undefined)
+					throw invalid("args", "tenpi: not connected", { message: messages.message("notSaved") });
+				await held.plain.set({ version: ColorTheme.version, value }, ctx);
+			}}
 			options={[
 				{ value: "pi", label: t("pi") },
 				{ value: "tenpi", label: t("tenpi") },

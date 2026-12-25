@@ -1,0 +1,33 @@
+/* Small things both looks share. */
+
+/* One size to point at for the small buttons at the sidebar's foot, beside the tabs and under the message box. */
+@media (width >= 48rem) and (any-pointer: fine) {
+	:root:is([data-tenpi-theme], [data-soft-theme])
+		:is([data-coding-rail-foot], [data-pane-tabs], [data-composer-footer])
+		[data-icon-button][data-density="compact"]:not([data-coding-things-switch]),
+	:root:is([data-tenpi-theme], [data-soft-theme]) [data-coding-rail-foot] [data-coding-rail-collapse] {
+		inline-size: 1.75rem;
+		block-size: 1.75rem;
+	}
+
+	:root:is([data-tenpi-theme], [data-soft-theme])
+		:is([data-coding-rail-foot], [data-pane-tabs], [data-composer-footer])
+		[data-icon-button][data-density="compact"]:not([data-coding-things-switch])::before {
+		inline-size: 100%;
+		block-size: 100%;
+	}
+}
+
+/* Forced colours drop the fills: the tab in use keeps an edge. */
+@media (forced-colors: active) {
+	:root:is([data-tenpi-theme], [data-soft-theme]) [data-pane-tab][data-active] {
+		outline: 1px solid Highlight;
+		outline-offset: -1px;
+	}
+}
+
+/* The session's place stands on the line's middle, whatever its icon's height. */
+:root:is([data-tenpi-theme], [data-soft-theme]) [data-composer-footer] [data-sessions-location] {
+	align-self: center;
+	margin-block: -0.25rem;
+}

@@ -1,3 +1,14 @@
+## [1.1.0]
+
+### Added
+
+- Pi's icons redrawn as thin outlines.
+- One size for the small buttons at the sidebar's foot, beside the tabs and under the message box.
+
+### Changed
+
+- Tenpi Soft: the sidebar's foot stands level with the line under the message box.
+
 ## [1.0.0]
 
 ### Added

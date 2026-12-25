@@ -178,7 +178,8 @@
 	--semantic-typography-ui-secondary: var(--semantic-typography-ui-primary);
 
 	position: relative;
-	padding-block-end: 0.625rem;
+	/* The foot level with the line under the message box. */
+	padding-block-end: 1.125rem;
 }
 
 /* Its head stays while the list scrolls under it. */
