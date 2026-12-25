@@ -93,8 +93,10 @@
 	--semantic-color-text-code-type: light-dark(#7a3f9d, #d3a4ee);
 	--semantic-color-text-code-variable: light-dark(#1b5f8a, #8cc4ea);
 
-	/* Type: the system's font, 14/20 in the interface, 15/24 in the chat; code keeps Pi's own */
-	--semantic-font-family-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+	/* Type: IBM Plex, 14/20 in the interface, 15.25/24 in the chat */
+	--semantic-font-family-ui:
+		"IBM Plex Sans", "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+	--semantic-font-family-code: "IBM Plex Mono", "SF Mono", ui-monospace, Menlo, monospace;
 	--semantic-font-family-prose: var(--semantic-font-family-ui);
 	--semantic-typography-ui-primary-font-size: 0.875rem;
 	--semantic-typography-ui-primary-line-height: 1.428571;
@@ -106,8 +108,8 @@
 	--semantic-typography-ui-secondary-line-height: 1.384615;
 	--semantic-typography-ui-tertiary-font-size: 0.75rem;
 	--semantic-typography-ui-tertiary-font-weight: 400;
-	--semantic-typography-prose-primary-font-size: 0.9375rem;
-	--semantic-typography-prose-primary-line-height: 1.6;
+	--semantic-typography-prose-primary-font-size: 0.953125rem;
+	--semantic-typography-prose-primary-line-height: 1.57377;
 	--semantic-typography-prose-secondary-font-size: 0.875rem;
 	--semantic-typography-code-primary-font-size: 0.8125rem;
 	--semantic-typography-code-secondary-font-size: 0.8125rem;

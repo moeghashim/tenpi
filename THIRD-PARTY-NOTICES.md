@@ -118,4 +118,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+The fonts in `theme/fonts/` are [IBM Plex](https://github.com/IBM/plex), Copyright © 2017 IBM Corp. with Reserved Font Name "Plex", unchanged, under the SIL Open Font License 1.1: [theme/fonts/LICENSE.txt](theme/fonts/LICENSE.txt). The robot in `theme/robot.svg` is Lucide's.
+
 The Claude and OpenAI marks belong to their owners. Tenpi is not affiliated with Anthropic, OpenAI or Earendil.

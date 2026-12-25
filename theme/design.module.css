@@ -3,14 +3,16 @@
  * the rules below the tokens go by its data attributes and roles. */
 
 :root[data-tenpi-theme][data-tenpi-theme] {
-	/* Type: the system's fonts; 13/18 in the interface, 12/16 for smaller text, 14/22 in the chat */
-	--semantic-font-family-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+	/* Type: IBM Plex, a quarter pixel over the system font's sizes: 13.25/18 in the interface, 12/16 smaller, 14.25/22 in the chat */
+	--semantic-font-family-ui:
+		"IBM Plex Sans", "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
 	--semantic-font-family-prose: var(--semantic-font-family-ui);
-	--semantic-font-family-code: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-	--semantic-typography-ui-primary-font-size: 0.8125rem;
-	--semantic-typography-ui-primary-line-height: 1.384615;
-	--semantic-typography-ui-label-font-size: 0.8125rem;
-	--semantic-typography-ui-label-line-height: 1.384615;
+	--semantic-font-family-code:
+		"IBM Plex Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	--semantic-typography-ui-primary-font-size: 0.828125rem;
+	--semantic-typography-ui-primary-line-height: 1.358491;
+	--semantic-typography-ui-label-font-size: 0.828125rem;
+	--semantic-typography-ui-label-line-height: 1.358491;
 	--semantic-typography-ui-lead-font-size: 0.875rem;
 	--semantic-typography-ui-lead-line-height: 1.571429;
 	--semantic-typography-ui-search-dialog-input-font-size: 0.875rem;
@@ -20,13 +22,13 @@
 	--semantic-typography-ui-tertiary-font-size: 0.6875rem;
 	--semantic-typography-ui-tertiary-font-weight: 400;
 	--semantic-typography-ui-tertiary-line-height: 1.272727;
-	--semantic-typography-prose-primary-font-size: 0.875rem;
-	--semantic-typography-prose-primary-line-height: 1.571429;
-	--semantic-typography-prose-secondary-font-size: 0.8125rem;
-	--semantic-typography-prose-secondary-line-height: 1.384615;
-	--semantic-typography-code-primary-font-size: 0.75rem;
+	--semantic-typography-prose-primary-font-size: 0.890625rem;
+	--semantic-typography-prose-primary-line-height: 1.54386;
+	--semantic-typography-prose-secondary-font-size: 0.828125rem;
+	--semantic-typography-prose-secondary-line-height: 1.358491;
+	--semantic-typography-code-primary-font-size: 0.765625rem;
 	--semantic-typography-code-primary-line-height: 1.5;
-	--semantic-typography-code-secondary-font-size: 0.75rem;
+	--semantic-typography-code-secondary-font-size: 0.765625rem;
 	--semantic-typography-code-secondary-line-height: 1.5;
 	--semantic-typography-heading-app-1-font-size: 1.5rem;
 	--semantic-typography-heading-app-1-font-weight: 600;

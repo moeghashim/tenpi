@@ -37,7 +37,9 @@ still chooses System, Light or Dark. Set Color theme back to Pi for Pi's own loo
 
 With either theme on:
 
+- The type is IBM Plex, with a code font and an Arabic of its own.
 - Pi's icons are thin outlines.
+- Subagents show as a small card, each with a robot in the color of its state.
 - A question from an agent is a card with rows to press; a file you sent is its icon and name.
 - The agent's steps show as cards. A click opens them, and scrolling over one moves the chat.
 - A picture you attach shows itself in the message box.
@@ -77,6 +79,7 @@ layout; the colors and type stay.
 | `theme/theme*`, `design*`, `window*` | Tenpi: colors, type and shapes, the top of the window |
 | `theme/soft*` | Tenpi Soft: colors and type, the layout |
 | `theme/activity*`, `composer-press*`, `details*`, `menus*`, `thumbnails*` | What both share |
+| `theme/fonts*`, `subagents*`, `robot.svg` | The fonts; the subagents' list |
 | `theme/icons.ts`, `redraw-icons.ts` | The icons, by the shape Pi draws |
 | `theme/pi.ts`, `pi.web.ts` | Pi's own parts, by their names |
 | `limits/` | The rings |

@@ -1,3 +1,10 @@
+## [1.4.0]
+
+### Added
+
+- The type is IBM Plex: Sans, Mono for code, and its own Arabic. It ships with the plugin.
+- The subagents' list: a compact card with a robot per row, on a tile in the color of its state.
+
 ## [1.3.1]
 
 ### Fixed
