@@ -1,7 +1,7 @@
 {
 	"name": "tenpi",
-	"version": "1.2.0",
-	"description": "Two themes for Pi Roam, rings for your Claude and Codex plan limits, and steady scrolling.",
+	"version": "1.3.0",
+	"description": "Two themes for Pi Roam, a start screen, rings for your Claude and Codex plan limits, and steady scrolling.",
 	"keywords": [
 		"pi-roam",
 		"pi-roam-plugin",
@@ -30,14 +30,15 @@
 	"scripts": {
 		"format": "biome check --write .",
 		"check": "tsc -p . && biome check --error-on-warnings . && pi-roam plugin check .",
-		"test:page": "node --disable-warning=ExperimentalWarning --import @earendil-works/pi-roam/v1/testing/page --test --test-timeout=120000 --test-force-exit \"theme/test/*.test.tsx\"",
-		"test": "node --disable-warning=ExperimentalWarning --import @earendil-works/pi-roam/v1/testing/register --test \"limits/test/*.test.ts\""
+		"test:page": "node --disable-warning=ExperimentalWarning --import @earendil-works/pi-roam/v1/testing/page --test --test-timeout=120000 --test-force-exit \"theme/test/*.test.tsx\" \"pickup/test/*.test.tsx\"",
+		"test": "node --disable-warning=ExperimentalWarning --import @earendil-works/pi-roam/v1/testing/register --test \"limits/test/*.test.ts\" \"pickup/test/*.test.ts\""
 	},
 	"chord": {
 		"plugins": [
 			"theme",
 			"limits",
-			"scroll"
+			"scroll",
+			"pickup"
 		]
 	},
 	"license": "MIT"

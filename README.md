@@ -16,6 +16,10 @@ how much of it is used and when it starts again. It is a plugin of its own, so y
 And **Tenpi Steady Scroll**, also its own plugin: it keeps your place as you scroll up a long chat in the Mac app and
 Safari 27, where Pi can jump to the start ([scroll/README.md](scroll/README.md)).
 
+**Tenpi Pick Up** is a start screen beside Pi's Home. It opens on what waits for you, one card at a time: questions, new
+answers and failures. Below are the agents at work and your earlier sessions. Open it from the app menu and turn on
+**Start Pi here** to start with it. It works with every theme ([pickup/README.md](pickup/README.md)).
+
 ## Install
 
 In Pi, open Settings, Plugins, **Add plugin**, and paste:
@@ -77,6 +81,7 @@ layout; the colors and type stay.
 | `theme/pi.ts`, `pi.web.ts` | Pi's own parts, by their names |
 | `limits/` | The rings |
 | `scroll/` | Steady scrolling |
+| `pickup/` | The start screen |
 
 `pi.ts` names Pi's parts instead of importing them, because Pi's builder refuses the imports ("outside the plugin's
 root") on a Mac where the app starts from `Application Support/Pi` and the folder on disk is `Application Support/pi`.

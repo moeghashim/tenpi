@@ -1,0 +1,6 @@
+## [1.0.0]
+
+### Added
+
+- The Pick Up app: what waits for you one at a time, the agents at work, earlier sessions, plan limits, and a switch that
+  makes it the start screen.

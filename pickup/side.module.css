@@ -1,0 +1,76 @@
+/* Pi's own things at the side; two columns under the rest where the screen is narrow. */
+
+.side {
+	min-inline-size: 0;
+}
+
+/* Its name stays whole; what it is set to gives way. */
+.way {
+	flex: none;
+}
+
+.value {
+	flex: 0 1 auto;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.age {
+	white-space: nowrap;
+}
+
+.limit {
+	display: flex;
+	align-items: center;
+	gap: 0.625rem;
+	box-sizing: border-box;
+	min-block-size: 3rem;
+	padding-block: 0.375rem;
+}
+
+.line.line {
+	white-space: normal;
+}
+
+.ring {
+	flex: none;
+	inline-size: 1.75rem;
+	block-size: 1.75rem;
+	fill: none;
+	stroke: var(--semantic-color-background-fill-secondary-active);
+	stroke-width: 2.5;
+	transform: rotate(-90deg);
+}
+
+.ring circle + circle {
+	stroke: var(--semantic-color-text-secondary);
+}
+
+.limit[data-tone="warning"] .ring circle + circle {
+	stroke: var(--semantic-color-logo-symbol-3);
+}
+
+.limit[data-tone="danger"] .ring circle + circle {
+	stroke: var(--semantic-color-border-negative);
+}
+
+.start {
+	justify-content: space-between;
+	cursor: pointer;
+}
+
+.hint {
+	margin: 0;
+	padding-block-end: 0.5rem;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+	font-weight: 400;
+}
+
+@container pickup (width < 53rem) {
+	.side {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+		column-gap: 2rem;
+	}
+}

@@ -1,0 +1,111 @@
+/* The screen: a column for what waits and what is going on, Pi's own things beside it; under it where the screen is
+ * narrow. Everything is drawn with Pi's tokens, so it follows any theme. */
+
+.app {
+	--pickup-ask: var(--semantic-color-logo-symbol-3);
+	--pickup-answer: var(--semantic-color-logo-symbol-1);
+	--pickup-failed: var(--semantic-color-logo-symbol-2);
+
+	container: pickup / inline-size;
+	box-sizing: border-box;
+	min-block-size: 100%;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+}
+
+.page {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 14.75rem;
+	column-gap: 3rem;
+	align-content: start;
+	box-sizing: border-box;
+	inline-size: min(100%, 65rem);
+	margin-inline: auto;
+	padding: clamp(1.5rem, 7dvh, 4.5rem) 1.75rem 3rem;
+}
+
+.head {
+	grid-column: 1 / -1;
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-block-end: 1.5rem;
+}
+
+.headText {
+	min-inline-size: 0;
+}
+
+.greeting {
+	margin: 0;
+	min-block-size: 1.75rem;
+	font-family: var(--semantic-font-family-ui);
+	font-size: 1.25rem;
+	font-weight: 600;
+	line-height: 1.75rem;
+	letter-spacing: -0.01em;
+	overflow-wrap: anywhere;
+}
+
+.quiet {
+	margin: 0;
+	min-block-size: 1lh;
+	color: var(--semantic-color-text-secondary);
+}
+
+.main {
+	min-inline-size: 0;
+}
+
+.guest {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.75rem;
+	max-inline-size: 30rem;
+	margin-inline: auto;
+	padding: 4.5rem 1.75rem;
+}
+
+.primary,
+.secondary {
+	flex: none;
+	margin-block-start: 0.25rem;
+	padding-inline: 0.75rem;
+}
+
+/* The one thing to press stands on the text's own color, whatever the theme's accent. */
+.primary.primary {
+	--button-fill: var(--semantic-color-background-fill-inverse);
+	--button-fill-hover: var(--semantic-color-background-fill-inverse-hover);
+	--button-fill-active: var(--semantic-color-background-fill-inverse-active);
+
+	color: var(--semantic-color-text-on-inverse-fill);
+}
+
+/* A quiet fill rather than the accent's outline: with something waiting, the card comes first. */
+.secondary.secondary {
+	--button-fill: var(--semantic-color-background-fill-ghost-neutral-active);
+	--button-fill-hover: color-mix(in srgb, currentColor 14%, transparent);
+	--button-fill-active: color-mix(in srgb, currentColor 18%, transparent);
+
+	color: var(--semantic-color-text-primary);
+	font-weight: 500;
+}
+
+@container pickup (width < 53rem) {
+	.page {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@container pickup (width < 30rem) {
+	.page {
+		padding: 1.5rem 1rem 3rem;
+	}
+
+	.head {
+		flex-direction: column;
+	}
+}
