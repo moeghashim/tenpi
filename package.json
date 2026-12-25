@@ -1,7 +1,7 @@
 {
 	"name": "tenpi",
 	"version": "1.1.1",
-	"description": "Two themes for Pi Roam, and rings for your Claude and Codex plan limits.",
+	"description": "Two themes for Pi Roam, rings for your Claude and Codex plan limits, and steady scrolling.",
 	"keywords": [
 		"pi-roam",
 		"pi-roam-plugin",
@@ -36,7 +36,8 @@
 	"chord": {
 		"plugins": [
 			"theme",
-			"limits"
+			"limits",
+			"scroll"
 		]
 	},
 	"license": "MIT"

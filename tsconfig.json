@@ -1,1 +1,4 @@
-{ "extends": "@earendil-works/pi-roam/tsconfig.plugin.json", "include": ["theme/**/*", "limits/**/*"] }
+{
+	"extends": "@earendil-works/pi-roam/tsconfig.plugin.json",
+	"include": ["theme/**/*", "limits/**/*", "scroll/**/*"]
+}

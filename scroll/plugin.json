@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "tenpi.scroll",
+	"version": "1.0.0",
+	"title": "Tenpi Steady Scroll",
+	"description": "Keeps your place while you scroll up a long chat in the Mac app and Safari 27, where Pi can jump to its start."
+}

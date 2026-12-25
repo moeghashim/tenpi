@@ -13,6 +13,9 @@ Two themes for [Pi Roam](https://pi.dev/roam), each in light and dark, with a la
 Beside them comes **Tenpi Limits**: a ring at the sidebar's foot for each Claude and Codex subscription you use in Pi, with
 how much of it is used and when it starts again. It is a plugin of its own, so you can turn it off and keep the themes.
 
+And **Tenpi Steady Scroll**, also its own plugin: it keeps your place as you scroll up a long chat in the Mac app and
+Safari 27, where Pi can jump to the start ([scroll/README.md](scroll/README.md)).
+
 ## Install
 
 In Pi, open Settings, Plugins, **Add plugin**, and paste:
@@ -72,6 +75,7 @@ layout; the colors and type stay.
 | `theme/icons.ts`, `redraw-icons.ts` | The icons, by the shape Pi draws |
 | `theme/pi.ts`, `pi.web.ts` | Pi's own parts, by their names |
 | `limits/` | The rings |
+| `scroll/` | Steady scrolling |
 
 `pi.ts` names Pi's parts instead of importing them, because Pi's builder refuses the imports ("outside the plugin's
 root") on a Mac where the app starts from `Application Support/Pi` and the folder on disk is `Application Support/pi`.

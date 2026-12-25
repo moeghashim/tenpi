@@ -1,0 +1,4 @@
+/* Pi keeps the reader's row itself then: the browser moving it too would move it twice. */
+:root[data-tenpi-steady-scroll] [data-transcript-scroller] {
+	overflow-anchor: none;
+}
