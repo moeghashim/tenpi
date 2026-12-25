@@ -17,7 +17,7 @@ And **Tenpi Steady Scroll**, also its own plugin: it keeps your place as you scr
 Safari 27, where Pi can jump to the start ([scroll/README.md](scroll/README.md)).
 
 **Tenpi Pick Up** is a start screen beside Pi's Home. It opens on what waits for you, one card at a time: questions, new
-answers and failures. Below are the agents at work and your earlier sessions. Open it from the app menu and turn on
+answers and failures. Below are the agents at work and your earlier sessions. Open it with ⌘K, **Switch app**, and turn on
 **Start Pi here** to start with it. It works with every theme ([pickup/README.md](pickup/README.md)).
 
 ## Install

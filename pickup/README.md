@@ -11,7 +11,7 @@ An app beside Pi's Home that opens on what is going on:
 
 ## Start with it
 
-Open it from the app menu, then turn on **Start Pi here**. It is the same setting as Start app in your Preferences, for
+Press ⌘K, choose **Switch app**, then **Pick Up**, and turn on **Start Pi here**. It is the same setting as Start app in your Preferences, for
 everyone on this Pi, and only its owners can change it. Turned off, Pi starts with its own Home again. The plugin never
 sets it by itself, and without it Pi falls back to another app.
 
