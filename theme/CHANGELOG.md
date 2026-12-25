@@ -1,3 +1,9 @@
+## [1.1.1]
+
+### Changed
+
+- What people said stands on the theme's accent color, blue in Tenpi and violet in Tenpi Soft.
+
 ## [1.1.0]
 
 ### Added
