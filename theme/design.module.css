@@ -149,6 +149,8 @@
 }
 
 :root[data-tenpi-theme] [data-transcript-user] > :first-child {
+	/* Over every column: Pi puts another agent's message in the first ones, which are 0 wide. */
+	grid-column: 1 / -1;
 	justify-self: stretch;
 	background: var(--tenpi-raised);
 	box-sizing: border-box;

@@ -1,3 +1,10 @@
+## [1.3.1]
+
+### Fixed
+
+- Tenpi: another agent's message takes the column's width instead of a sliver of it.
+- An agent's icon stands apart from its name.
+
 ## [1.2.0]
 
 ### Added
