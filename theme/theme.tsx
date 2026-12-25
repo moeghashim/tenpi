@@ -17,6 +17,8 @@ import "./composer-press.module.css";
 import "./design.module.css";
 import "./details.module.css";
 import "./menus.module.css";
+import "./questions.module.css";
+import "./sent-files.module.css";
 import "./soft.module.css";
 import "./soft-layout.module.css";
 import "./theme.module.css";

@@ -1,0 +1,106 @@
+/* A question for you, in the chat: a card with the question large, its choices as rows to press, and one dark button. */
+
+:root:is([data-tenpi-theme], [data-soft-theme]) [data-transcript-entry="pi.things.request"] [data-reveal-border] {
+	gap: 0.875rem;
+	margin-block: 0.25rem;
+	padding: 1.25rem;
+	border: 1px solid light-dark(#dedee1, #3a3a3e);
+	border-radius: 0.875rem;
+	background: light-dark(#ffffff, #242426);
+	box-shadow: 0 1px 2px light-dark(rgb(0 0 0 / 0.05), rgb(0 0 0 / 0.3));
+}
+
+:root:is([data-tenpi-theme], [data-soft-theme]) [data-transcript-entry="pi.things.request"] [data-reveal-border] h3 {
+	max-inline-size: 36rem;
+	font-size: 1.1875rem;
+	font-weight: 600;
+	line-height: 1.35;
+	letter-spacing: -0.01em;
+	text-wrap: balance;
+}
+
+/* While it waits: Pi's yellow square before its name, for the speech bubble. */
+:root:is([data-tenpi-theme], [data-soft-theme])
+	[data-transcript-entry="pi.things.request"]
+	[data-reveal-border]:has(form)
+	> :first-child
+	> :first-child
+	> [aria-hidden="true"] {
+	inline-size: 0.5625rem;
+	block-size: 0.5625rem;
+	background: #ecb95c;
+}
+
+:root:is([data-tenpi-theme], [data-soft-theme])
+	[data-transcript-entry="pi.things.request"]
+	[data-reveal-border]:has(form)
+	> :first-child
+	> :first-child
+	> [aria-hidden="true"]
+	> svg {
+	display: none;
+}
+
+/* The choices: here, and in the Inbox. */
+:root:is([data-tenpi-theme], [data-soft-theme]) form label:has([data-coding-answer]) {
+	align-items: center;
+	padding: 0.5rem 0.75rem;
+	border: 1px solid light-dark(#dedee1, #3a3a3e);
+	border-radius: 0.625rem;
+	cursor: pointer;
+}
+
+:root:is([data-tenpi-theme], [data-soft-theme]) form [role="radiogroup"] > :has(> label > * > [data-coding-answer]) {
+	gap: 0.375rem;
+}
+
+@media (hover: hover) {
+	:root:is([data-tenpi-theme], [data-soft-theme]) form label:has([data-coding-answer]):hover {
+		background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	}
+}
+
+:root:is([data-tenpi-theme], [data-soft-theme]) form label:has([data-coding-answer][data-checked]) {
+	border-color: var(--semantic-color-text-primary);
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+}
+
+:root:is([data-tenpi-theme], [data-soft-theme]) [data-transcript-entry="pi.things.request"] textarea {
+	border: 1px solid light-dark(#dedee1, #3a3a3e);
+	border-radius: 0.625rem;
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+}
+
+/* The answer's button first, dark; Decline beside it, quiet. */
+:root:is([data-tenpi-theme], [data-soft-theme])
+	[data-transcript-entry="pi.things.request"]
+	:has(> button[type="submit"]) {
+	flex-direction: row-reverse;
+}
+
+:root:is([data-tenpi-theme], [data-soft-theme])
+	[data-transcript-entry="pi.things.request"]
+	:has(> * > button[type="submit"]) {
+	margin-block-start: 0.5rem;
+	align-items: flex-start;
+}
+
+:root:is([data-tenpi-theme], [data-soft-theme]) [data-transcript-entry="pi.things.request"] form button {
+	--semantic-color-background-fill-primary: var(--semantic-color-background-fill-inverse);
+	--semantic-color-background-fill-primary-hover: var(--semantic-color-background-fill-inverse-hover);
+	--semantic-color-background-fill-primary-active: var(--semantic-color-background-fill-inverse-active);
+	--semantic-color-text-on-primary-fill: var(--semantic-color-text-on-inverse-fill);
+	--semantic-color-text-interactive: var(--semantic-color-text-primary);
+	--semantic-color-text-information: var(--semantic-color-text-primary);
+	--semantic-color-background-fill-ghost-hover: var(--semantic-color-background-fill-secondary-hover);
+
+	border-radius: 0.5rem;
+}
+
+:root:is([data-tenpi-theme], [data-soft-theme])
+	[data-transcript-entry="pi.things.request"]
+	:has(> button[type="submit"])
+	> button[type="button"] {
+	background: light-dark(#efefef, #353538);
+	color: var(--semantic-color-text-primary);
+}

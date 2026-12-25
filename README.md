@@ -34,6 +34,7 @@ still chooses System, Light or Dark. Set Color theme back to Pi for Pi's own loo
 With either theme on:
 
 - Pi's icons are thin outlines.
+- A question from an agent is a card with rows to press; a file you sent is its icon and name.
 - The agent's steps show as cards. A click opens them, and scrolling over one moves the chat.
 - A picture you attach shows itself in the message box.
 - A click anywhere in the message box puts the cursor in it.

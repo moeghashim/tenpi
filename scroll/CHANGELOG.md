@@ -1,3 +1,9 @@
+## [1.0.1]
+
+### Added
+
+- A window open while it is turned on reloads itself once.
+
 ## [1.0.0]
 
 ### Added

@@ -1,3 +1,13 @@
+## [1.2.0]
+
+### Added
+
+- A question an agent asks shows as a card of its own, its choices as rows to press.
+
+### Changed
+
+- A file in a message you sent is its icon and name, without "Upload" and the gray box.
+
 ## [1.1.2]
 
 ### Changed

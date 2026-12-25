@@ -1,0 +1,33 @@
+/* A file in a message you sent: its icon and name on the message's own color, without "Upload ›" and the gray box. */
+
+:root:is([data-tenpi-theme], [data-soft-theme]) [data-transcript-user] [data-mention-type="pi.files.file"] {
+	gap: 0.3125rem;
+	padding-inline: 0.4375rem 0.5rem;
+	border: 0;
+	border-radius: 0.4375rem;
+	background: light-dark(rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.1));
+	box-shadow: none;
+	font-weight: 500;
+}
+
+@media (hover: hover) {
+	:root:is([data-tenpi-theme], [data-soft-theme])
+		[data-transcript-user]
+		[data-mention-open]:hover
+		> [data-mention-type="pi.files.file"] {
+		background: light-dark(#ffffff, rgb(255 255 255 / 0.17));
+	}
+}
+
+:root:is([data-tenpi-theme], [data-soft-theme]) [data-transcript-user] [data-mention-open="pi.files.file"] {
+	vertical-align: middle;
+	margin-block-start: -0.1875rem;
+}
+
+/* "Upload" and its arrow. */
+:root:is([data-tenpi-theme], [data-soft-theme])
+	[data-transcript-user]
+	[data-mention-type="pi.files.file"]
+	> :is([data-file-chip="place"], [data-file-chip="place"] + *) {
+	display: none;
+}
