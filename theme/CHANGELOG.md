@@ -1,3 +1,9 @@
+## [1.6.1]
+
+### Fixed
+
+- A sent message's pictures have their room from the start: they no longer move the chat as they load.
+
 ## [1.6.0]
 
 Needs Pi Roam 1.12.

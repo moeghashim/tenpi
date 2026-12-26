@@ -1,4 +1,5 @@
-/* The pictures of a sent message (sent-pictures.tsx): a row under its words, each in its own shape, at one height. */
+/* The pictures of a sent message (sent-pictures.tsx): a row under its words. A picture's room is its own from the start
+ * and never changes: a height that changed as one came moved the chat under the reader, far up while they scrolled. */
 
 .row {
 	display: flex;
@@ -6,24 +7,36 @@
 	gap: 0.5rem;
 	min-inline-size: 0;
 	margin-block: 0.5rem 0.25rem;
+	container-type: inline-size;
 }
 
-.row:not(:has(button)) {
+/* One: as tall as it is in the row's width where that is known to be less. */
+.place {
+	--tall: 10rem;
+
+	min-inline-size: 0;
+	max-inline-size: 100%;
+	block-size: clamp(2rem, calc(var(--shape, 10) * 100cqi), var(--tall));
+}
+
+/* Several: side by side, each the same. */
+.row:has(> .place ~ .place) > .place {
+	inline-size: 12rem;
+	block-size: 7.5rem;
+}
+
+.place[data-none] {
 	display: none;
 }
 
-.place {
-	min-inline-size: 0;
-	max-inline-size: 100%;
-}
-
-.place:empty {
+.row:not(:has(> .place:not([data-none]))) {
 	display: none;
 }
 
 .picture {
 	display: block;
 	max-inline-size: 100%;
+	block-size: 100%;
 	margin: 0;
 	border: 0;
 	border-radius: 0.625rem;
@@ -37,15 +50,23 @@
 
 .picture[data-loading] {
 	inline-size: 14rem;
-	block-size: 9rem;
 }
 
 .picture > img {
 	display: block;
-	inline-size: auto;
 	max-inline-size: 100%;
-	block-size: auto;
-	max-block-size: 11rem;
+	block-size: 100%;
+	object-fit: contain;
+}
+
+.row:has(> .place ~ .place) .picture,
+.row:has(> .place ~ .place) img {
+	inline-size: 100%;
+}
+
+.row:has(> .place ~ .place) img {
+	object-fit: cover;
+	object-position: 0 0;
 }
 
 @media (hover: hover) {
@@ -67,19 +88,4 @@
 	overflow: hidden;
 	clip-path: inset(50%);
 	pointer-events: none;
-}
-
-/* Several stand side by side, smaller. */
-.row:has(> .place:not(:empty) ~ .place:not(:empty)) {
-	.picture > img {
-		max-inline-size: 18rem;
-		block-size: 7.5rem;
-		object-fit: cover;
-		object-position: 0 0;
-	}
-
-	.picture[data-loading] {
-		inline-size: 12rem;
-		block-size: 7.5rem;
-	}
 }

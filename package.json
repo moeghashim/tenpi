@@ -1,7 +1,7 @@
 {
 	"name": "tenpi",
-	"version": "1.6.0",
-	"description": "Two themes for Pi Roam, a start screen, subagents in detail and rings for your Claude and Codex plan limits.",
+	"version": "1.6.1",
+	"description": "Two themes for Pi Roam, a start screen, subagents in detail rings for your Claude and Codex plan limits, and steady scrolling.",
 	"keywords": [
 		"pi-roam",
 		"pi-roam-plugin",
@@ -34,7 +34,8 @@
 			"theme",
 			"limits",
 			"pickup",
-			"agents"
+			"agents",
+			"scroll"
 		]
 	},
 	"license": "MIT"

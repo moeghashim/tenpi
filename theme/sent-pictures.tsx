@@ -10,6 +10,7 @@ import { createPortal, useAction, useHeld, useMessages } from "@earendil-works/p
 import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useState } from "react";
 import { messages } from "./messages.ts";
 import { Files } from "./pi-files.ts";
+import { tenpiPlugin } from "./plugin.ts";
 import styles from "./sent-pictures.module.css";
 
 const MESSAGE = "[data-transcript-user]";
@@ -40,7 +41,7 @@ export function SentPictures() {
 			for (const chip of document.querySelectorAll<HTMLElement>(CHIP)) {
 				if (found.has(chip)) continue;
 				const subject = named(chip);
-				const place = subject && placeFor(chip);
+				const place = subject && placeFor(chip, subject.path);
 				if (subject === undefined || place === undefined) continue;
 				found.set(chip, { id: ids++, chip, place, ...subject });
 				changed = true;
@@ -104,7 +105,7 @@ function named(chip: HTMLElement): Pick<Sent, "workspace" | "machine" | "path"> 
 }
 
 /** A place for `chip`'s picture in its message's row of them, under the words. */
-function placeFor(chip: HTMLElement): HTMLElement | undefined {
+function placeFor(chip: HTMLElement, path: string): HTMLElement | undefined {
 	const bubble = chip.closest(MESSAGE)?.firstElementChild;
 	const time = bubble?.querySelector("time");
 	if (!bubble) return undefined;
@@ -119,6 +120,10 @@ function placeFor(chip: HTMLElement): HTMLElement | undefined {
 	}
 	const place = document.createElement("div");
 	place.className = styles.place ?? "";
+	// All the room it will take, before the page is drawn: nothing the reader sees moves as the picture comes.
+	const shape = shapes()[path];
+	if (typeof shape === "number") place.style.setProperty("--shape", String(shape));
+	chip.dataset.tenpiPictured = "";
 	row.append(place);
 	return place;
 }
@@ -130,10 +135,32 @@ function leave(chip: HTMLElement, place: HTMLElement): void {
 	if (row?.childElementCount === 0) row.remove();
 }
 
+/** How tall for its width each picture was, by its path: a very wide one takes only the height it needs next time. */
+const SHAPES = tenpiPlugin.id("picture-shapes");
+const MOST = 300;
+
+function shapes(): Record<string, number> {
+	try {
+		const kept: unknown = JSON.parse(localStorage.getItem(SHAPES) ?? "{}");
+		return typeof kept === "object" && kept !== null ? (kept as Record<string, number>) : {};
+	} catch {
+		return {};
+	}
+}
+
+function keepShape(path: string, shape: number): void {
+	try {
+		const kept = Object.entries(shapes()).filter(([known]) => known !== path);
+		localStorage.setItem(SHAPES, JSON.stringify(Object.fromEntries([...kept, [path, shape]].slice(-MOST))));
+	} catch {
+		// Storage refused: a wide picture keeps the full height.
+	}
+}
+
 const NONE = [] as const;
 
 function Picture({ sent }: { readonly sent: Sent }) {
-	const { chip, workspace, machine, path } = sent;
+	const { chip, place, workspace, machine, path } = sent;
 	const { t } = useMessages(messages);
 	const name = useMemo(() => chip.querySelector('[data-file-chip="name"]')?.textContent ?? "", [chip]);
 	const hold = useHeld(Files, { workspace, machine }, NONE);
@@ -165,14 +192,12 @@ function Picture({ sent }: { readonly sent: Sent }) {
 		};
 	}, [files, path]);
 	const shown = !failed && !refused;
-	// Its chip steps back while the picture stands for it, and comes again where there is none.
+	// Its chip comes again where there is no picture to stand for it.
 	useLayoutEffect(() => {
-		if (!shown) return;
-		chip.dataset.tenpiPictured = "";
-		return () => {
-			delete chip.dataset.tenpiPictured;
-		};
-	}, [chip, shown]);
+		if (shown) return;
+		delete chip.dataset.tenpiPictured;
+		place.dataset.none = "";
+	}, [chip, place, shown]);
 	if (!shown) return null;
 	return (
 		<button
@@ -183,7 +208,16 @@ function Picture({ sent }: { readonly sent: Sent }) {
 			title={name}
 			type="button"
 		>
-			{src === undefined ? null : <img alt="" onError={() => setFailed(true)} src={src} />}
+			{src === undefined ? null : (
+				<img
+					alt=""
+					onError={() => setFailed(true)}
+					onLoad={({ currentTarget: { naturalWidth, naturalHeight } }) => {
+						if (naturalWidth > 0) keepShape(path, naturalHeight / naturalWidth);
+					}}
+					src={src}
+				/>
+			)}
 		</button>
 	);
 }
