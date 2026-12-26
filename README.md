@@ -20,6 +20,9 @@ the start ([scroll/README.md](scroll/README.md)).
 answers and failures. Below are the agents at work and your earlier sessions. Open it with ⌘K, **Switch app**, and turn on
 **Start Pi here** to start with it. It works with every theme ([pickup/README.md](pickup/README.md)).
 
+**Tenpi Last Words** shows under each session's name in the sidebar what was said last there, and a small colored tile to
+find it by ([words/README.md](words/README.md)).
+
 **Tenpi Agents** shows, over the message box, what each subagent was asked, what it does now and what came of it
 ([agents/README.md](agents/README.md)).
 
@@ -59,6 +62,9 @@ no ring. More in [limits/README.md](limits/README.md).
 
 ## Credit
 
+The last words in the sidebar, the sessions' tiles and the way both fit into Pi's rows come from
+[Beautiful Roam](https://github.com/mertdeveci5/beautifulroam) by [Mert Deveci](https://github.com/mertdeveci5).
+
 The rings, the way the icons are redrawn and the way around a Pi builder bug come from
 [i-need-to-pi](https://github.com/Mayhopar/i-need-to-pi) by [Oleg Mayhopar](https://github.com/Mayhopar). The icons are
 [Lucide](https://lucide.dev)'s. Their licenses are in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
@@ -90,6 +96,7 @@ layout; the colors and type stay.
 | `pickup/` | The start screen |
 | `scroll/` | Steady scrolling |
 | `agents/` | The subagents in detail |
+| `words/` | The last words and the tiles |
 
 `pi.ts` names Pi's parts instead of importing them, because Pi's builder refuses the imports ("outside the plugin's
 root") on a Mac where the app starts from `Application Support/Pi` and the folder on disk is `Application Support/pi`.

@@ -111,6 +111,41 @@
 	white-space: nowrap;
 }
 
+/* What was said last, beside the name; a phone has no room for it. */
+.words {
+	display: none;
+}
+
+@media (width >= 40rem) {
+	.row[data-words] > .name {
+		max-inline-size: 45%;
+	}
+
+	.words {
+		display: block;
+		flex: 1 1 0;
+		min-inline-size: 0;
+		color: var(--semantic-color-text-secondary);
+		font: var(--semantic-typography-ui-secondary);
+	}
+
+	/* Cut at its own end, whichever way it is written. */
+	.words > * {
+		display: block;
+		overflow: hidden;
+		text-align: match-parent;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+}
+
+/* Over the tile's own size, whichever stylesheet comes last. */
+.row > .tile {
+	inline-size: 1.25rem;
+	block-size: 1.25rem;
+	border-radius: 0.3125rem;
+}
+
 .end {
 	flex: none;
 	margin-inline-start: auto;

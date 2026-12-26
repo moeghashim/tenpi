@@ -1,0 +1,56 @@
+// The texts people read.
+
+import { wordsPlugin } from "./plugin.ts";
+
+export const messages = wordsPlugin.messages({
+	en: {
+		you: (line: string) => `You: ${line}`,
+		said: (name: string, line: string) => `${name}: ${line}`,
+		working: "Working",
+		appearance: "Appearance",
+		tiles: "Session tiles",
+		tilesHint: "A small colored tile before each session, to find it by",
+		notSaved: "Couldn't save your preference. Try again.",
+
+		// Why a run failed.
+		signIn: "The model provider refused the sign-in",
+		limit: "The model’s usage limit was reached",
+		refused: "The model provider refused the request",
+		overloaded: "The model provider was overloaded",
+		unreachable: "The model provider could not be reached",
+		tooLong: "The conversation was too long for the model",
+		modelError: "The model provider returned an error",
+		noModel: "Its model is not available",
+		reset: "It was started over before it answered",
+		faulted: "Something broke while it worked",
+		orphaned: "Pi could not pick its work up again",
+		interrupted: "Pi stopped while it was answering",
+		nothing: "It had nothing to answer",
+		turns: "It used all the steps it may take",
+		unanswered: "It ended without an answer",
+	},
+	de: {
+		you: (line: string) => `Du: ${line}`,
+		said: (name: string, line: string) => `${name}: ${line}`,
+		working: "Arbeitet",
+		appearance: "Darstellung",
+		tiles: "Kacheln der Sitzungen",
+		tilesHint: "Eine kleine farbige Kachel vor jeder Sitzung, um sie wiederzufinden",
+		notSaved: "Deine Einstellung konnte nicht gespeichert werden. Versuch es noch einmal.",
+		signIn: "Der Modellanbieter hat die Anmeldung abgelehnt",
+		limit: "Das Nutzungslimit des Modells ist erreicht",
+		refused: "Der Modellanbieter hat die Anfrage abgelehnt",
+		overloaded: "Der Modellanbieter war überlastet",
+		unreachable: "Der Modellanbieter war nicht erreichbar",
+		tooLong: "Die Unterhaltung war zu lang für das Modell",
+		modelError: "Der Modellanbieter meldete einen Fehler",
+		noModel: "Das Modell ist nicht verfügbar",
+		reset: "Neu begonnen, bevor eine Antwort kam",
+		faulted: "Bei der Arbeit ging etwas kaputt",
+		orphaned: "Pi konnte die Arbeit nicht wieder aufnehmen",
+		interrupted: "Pi wurde während der Antwort beendet",
+		nothing: "Es gab nichts zu beantworten",
+		turns: "Alle erlaubten Schritte sind aufgebraucht",
+		unanswered: "Ohne Antwort beendet",
+	},
+});

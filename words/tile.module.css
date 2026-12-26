@@ -1,0 +1,69 @@
+/* A session's tile (tile.tsx): a pale square of its hue with the shape in a deeper one, the reverse in the dark. After
+ * Mert Deveci's faces in Beautiful Roam (MIT). */
+
+.tile {
+	--tile-ink: light-dark(oklch(0.55 0.1 var(--tile-hue)), oklch(0.8 0.075 var(--tile-hue)));
+
+	position: relative;
+	display: block;
+	flex: none;
+	box-sizing: border-box;
+	inline-size: 1.75rem;
+	block-size: 1.75rem;
+	border-radius: 0.4375rem;
+	background: light-dark(oklch(0.945 0.026 var(--tile-hue)), oklch(0.33 0.035 var(--tile-hue)));
+	box-shadow: inset 0 0 0 1px light-dark(oklch(0.4 0.06 var(--tile-hue) / 0.1), oklch(1 0 0 / 0.07));
+}
+
+.tile > svg {
+	position: absolute;
+	inset: 0;
+	inline-size: 100%;
+	block-size: 100%;
+	fill: none;
+	stroke: var(--tile-ink);
+	stroke-linecap: round;
+	stroke-width: 2.75;
+}
+
+/* At work its light goes out from the middle; the ring says so where nothing moves. */
+.tile[data-working] {
+	box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--tile-ink) 70%, transparent);
+}
+
+.tile[data-working] > svg {
+	animation: glow 1.5s ease-in-out infinite;
+}
+
+.tile[data-working] > svg:nth-child(2) {
+	animation-delay: 0.2s;
+}
+
+.tile[data-working] > svg:nth-child(3) {
+	animation-delay: 0.4s;
+}
+
+@keyframes glow {
+	0%,
+	60%,
+	100% {
+		opacity: 0.25;
+	}
+
+	25% {
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tile[data-working] > svg {
+		animation: none;
+	}
+}
+
+@media (forced-colors: active) {
+	.tile {
+		border: 1px solid CanvasText;
+		stroke: CanvasText;
+	}
+}

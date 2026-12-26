@@ -1,0 +1,206 @@
+/* A session's row in the sidebar as one grid of two lines (rail-line.tsx): the tile over both; the name and the state;
+ * the machine and project where they say something, then the last words. The lines' heights are fixed, so no row grows
+ * when its words arrive. Threads' and Pi's own parts have no names to rely on: they are told by their data attributes
+ * and their place. The idea of one grid through the row's boxes is Mert Deveci's, from Beautiful Roam (MIT). */
+
+[data-tenpi-row][data-tenpi-row] {
+	display: grid;
+	grid-template:
+		"tile name name name name access end menu" var(--tenpi-name-line)
+		"tile machine emoji project words words words menu" var(--tenpi-words-line) /
+		auto auto auto auto minmax(0, 1fr) auto auto auto;
+	align-items: center;
+	gap: 0;
+	--tenpi-name-line: var(--semantic-dimension-size-small);
+	--tenpi-words-line: 1rem;
+}
+
+[data-tenpi-row="pi"][data-tenpi-row] {
+	min-block-size: 0;
+	padding-block: 0.25rem;
+	--tenpi-name-line: 1.25rem;
+}
+
+[data-tenpi-row] [data-tenpi-through][data-tenpi-through][data-tenpi-through] {
+	display: contents;
+}
+
+/* Threads hides the end of Pi's row, which holds these. */
+.lines {
+	display: contents;
+	visibility: visible;
+}
+
+.tile {
+	grid-area: tile;
+	margin-inline-end: 0.5rem;
+}
+
+.words {
+	grid-area: words;
+	overflow: hidden;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+	font-weight: 400;
+	line-height: var(--tenpi-words-line);
+	text-align: match-parent;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.words[data-tone="asks"] {
+	color: var(--semantic-color-text-primary);
+}
+
+.words[data-tone="failed"] {
+	color: var(--semantic-color-text-negative);
+}
+
+/* The name's link. */
+[data-tenpi-row] [data-coding-row] {
+	grid-area: name;
+	justify-self: start;
+}
+
+/* A session's fold in Pi's list, with things shown: before its name. */
+[data-tenpi-row="pi"] > [data-coding-fold] {
+	grid-area: 1 / 2;
+	margin-inline: -0.375rem;
+}
+
+[data-tenpi-row="pi"] > [data-coding-fold] ~ [data-coding-row] {
+	grid-column-start: 3;
+}
+
+[data-tenpi-row] [data-coding-status] {
+	display: none;
+}
+
+/* Pi's list: the time, and under it the mark; the row's menu takes their place under a pointer. */
+.state {
+	display: contents;
+}
+
+[data-tenpi-row="threads"] .state {
+	display: none;
+}
+
+[data-tenpi-row="pi"] .state > * {
+	grid-area: end;
+	justify-self: end;
+	margin-inline-start: 0.5rem;
+}
+
+[data-tenpi-row="pi"] .state > :nth-child(2) {
+	grid-row: 2;
+}
+
+[data-tenpi-row="pi"]:has(.state > :nth-child(2)) .words {
+	margin-inline-end: 1.5rem;
+}
+
+[data-tenpi-row="pi"] :has(> [data-coding-more]):not([data-tenpi-through]) {
+	grid-area: end;
+	justify-self: end;
+}
+
+[data-tenpi-row="pi"] [data-tenpi-through] > [data-coding-more] {
+	grid-area: menu;
+	margin-block: -0.5rem;
+}
+
+@media (hover: hover) and (width >= 48rem) {
+	[data-tenpi-row="pi"]:is(:hover, :has(:focus-visible, [data-popup-open]), [data-popup-open]) .state > * {
+		opacity: 0;
+	}
+}
+
+/* Threads' own cells: its state and buttons, then its second line. */
+[data-tenpi-row="threads"] > span {
+	grid-area: end;
+	margin-inline-start: 0.5rem;
+}
+
+[data-tenpi-row="threads"] > div:last-child {
+	display: contents;
+}
+
+/* Its machine only where it is another than the one Pi runs on, whose sign is a laptop. */
+[data-tenpi-row="threads"] > div:last-child > [role="img"] {
+	grid-area: machine;
+	margin-inline-end: 0.3rem;
+}
+
+[data-tenpi-row="threads"] > div:last-child > [role="img"]:has(path[d="M2.5 19h19"]) {
+	display: none;
+}
+
+[data-tenpi-row="threads"] > div:last-child > [aria-hidden] {
+	grid-area: emoji;
+	margin-inline-end: 0.25rem;
+}
+
+/* The project by its name, not by its letters in a color: the tile has the row's color. */
+[data-tenpi-row="threads"] > div:last-child > [aria-hidden][style] {
+	display: none;
+}
+
+[data-tenpi-row="threads"] > div:last-child > span:not([role], [aria-hidden]) {
+	grid-area: project;
+	max-inline-size: 5rem;
+	margin-inline-end: 0.375rem;
+	padding-inline: 0.3125rem;
+	border-radius: 0.25rem;
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+	font-weight: 400;
+	line-height: var(--tenpi-words-line);
+}
+
+/* "No project" says nothing: Threads draws a project's letters or emoji before its name, and nothing before this. */
+[data-tenpi-row="threads"] > div:last-child > span:not([role], [aria-hidden], [aria-hidden] + *) {
+	display: none;
+}
+
+/* Its pull requests keep the line's end, in a room of their own. */
+[data-tenpi-row="threads"] > div:last-child > [data-state] {
+	grid-area: words;
+	justify-self: end;
+	font: var(--semantic-typography-ui-tertiary);
+}
+
+[data-tenpi-row="threads"]:has(> div:last-child > [data-state]) .words {
+	margin-inline-end: 3.5rem;
+}
+
+/* The menu's button, unseen in Threads on a desktop, holds the place its menu opens at. */
+[data-tenpi-row="threads"] :has(> [data-coding-more]):not([data-tenpi-through]),
+[data-tenpi-row="threads"] [data-tenpi-through] > [data-coding-more] {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-end: 0;
+	display: flex;
+	align-items: center;
+}
+
+/* The field in the name's place while it is renamed. */
+[data-tenpi-row] [data-coding-row][hidden] + * {
+	grid-area: name;
+}
+
+/* Nothing is known of what was said: the name stands in the middle. */
+[data-tenpi-wordless][data-tenpi-row]:not(:has(> div:last-child > :is([aria-hidden], [data-state]))) {
+	& [data-coding-row],
+	& > span,
+	& .state > :only-child {
+		grid-row: 1 / -1;
+	}
+}
+
+@media (width < 48rem) {
+	[data-tenpi-row][data-tenpi-row] {
+		--tenpi-name-line: 1.5rem;
+		--tenpi-words-line: 1.125rem;
+	}
+}

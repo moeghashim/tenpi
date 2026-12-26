@@ -1,7 +1,7 @@
 {
 	"name": "tenpi",
-	"version": "1.6.1",
-	"description": "Two themes for Pi Roam, a start screen, subagents in detail rings for your Claude and Codex plan limits, and steady scrolling.",
+	"version": "1.7.0",
+	"description": "Two themes for Pi Roam, a start screen, subagents in detail, the last words of each session, rings for your Claude and Codex plan limits, and steady scrolling.",
 	"keywords": [
 		"pi-roam",
 		"pi-roam-plugin",
@@ -27,7 +27,7 @@
 	"scripts": {
 		"format": "biome check --write .",
 		"check": "tsc -p . && biome check --error-on-warnings . && pi-roam plugin check .",
-		"test": "node --disable-warning=ExperimentalWarning --import @earendil-works/pi-roam/v1/testing/register --test \"*/test/*.test.ts\""
+		"test": "node --disable-warning=ExperimentalWarning --import @earendil-works/pi-roam/v1/testing/register --test --test-timeout=120000 \"*/test/*.test.ts\""
 	},
 	"chord": {
 		"plugins": [
@@ -35,7 +35,8 @@
 			"limits",
 			"pickup",
 			"agents",
-			"scroll"
+			"scroll",
+			"words"
 		]
 	},
 	"license": "MIT"

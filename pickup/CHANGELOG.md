@@ -1,3 +1,10 @@
+## [1.1.0]
+
+### Added
+
+- With Tenpi Last Words on: the words of a new answer on its card, those said last beside earlier sessions, and a tile
+  before each.
+
 ## [1.0.1]
 
 ### Fixed

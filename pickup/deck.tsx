@@ -13,6 +13,7 @@ import { type Item, type News, placeOf, type SessionRow } from "./queue.ts";
 import { covered, plain } from "./use-arrows.ts";
 import { ago, MINUTE, useNow } from "./use-now.ts";
 import { useRun } from "./use-run.ts";
+import { SessionLine, useWords } from "./words.ts";
 
 const DO = { ask: "doAnswer", answer: "doRead", failed: "doLook" } as const;
 const NO_READ = [] as const;
@@ -48,6 +49,7 @@ export function Deck({ items, more, places, nameOf, projectOf, projectIn }: Deck
 		if (chosen !== undefined) setHad({ key: chosen.key, at: next });
 	};
 
+	const words = useWords();
 	const loading = useAction();
 	const loadMore = useEffectEvent(() => {
 		if (more !== undefined && !loading.pending) void loading.run(more);
@@ -107,7 +109,12 @@ export function Deck({ items, more, places, nameOf, projectOf, projectIn }: Deck
 				</div>
 			)}
 			<div className={styles.stack} data-under={Math.min(items.length - 1, 2)}>
-				<article className={styles.card} data-pickup-card={item.kind} ref={card}>
+				<article
+					className={styles.card}
+					data-pickup-card={item.kind}
+					data-words={words ? "" : undefined}
+					ref={card}
+				>
 					<div aria-live="polite" className={styles.body} key={key}>
 						<div className={styles.kind}>
 							<span aria-hidden="true" className={styles.dot} data-kind={item.kind} />
@@ -128,6 +135,11 @@ export function Deck({ items, more, places, nameOf, projectOf, projectIn }: Deck
 							<>
 								{item.kind === "failed" ? <Reason row={item.row} /> : null}
 								<p className={styles.from}>{projectOf(item.row)}</p>
+								{words && item.kind === "answer" ? (
+									<p className={styles.said}>
+										<SessionLine row={item.row} />
+									</p>
+								) : null}
 							</>
 						)}
 					</div>

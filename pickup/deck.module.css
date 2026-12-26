@@ -105,6 +105,10 @@
 	box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
 }
 
+.card[data-words] {
+	min-block-size: 13rem;
+}
+
 .body {
 	flex: 1;
 	min-inline-size: 0;
@@ -166,6 +170,19 @@
 	display: -webkit-box;
 	overflow: hidden;
 	max-inline-size: 38rem;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+}
+
+/* The answer's own words, or its question, in a room kept for them: the card stays as high when they come. */
+.said {
+	display: -webkit-box;
+	overflow: hidden;
+	max-inline-size: 38rem;
+	min-block-size: 2lh;
+	margin: 0.5rem 0 0;
+	overflow-wrap: anywhere;
+	text-wrap: pretty;
 	-webkit-box-orient: vertical;
 	-webkit-line-clamp: 2;
 }

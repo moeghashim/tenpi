@@ -20,6 +20,7 @@ With no model set up yet, the screen sends you to Pi's Home, which connects one.
 ## Good to know
 
 - It works with every theme, Pi's too, in light and dark.
-- A session shows its name, not a preview of the answer: Pi's lists carry no text of one.
+- With the Tenpi Last Words plugin on, a new answer shows its words, and earlier sessions their last ones. Without it
+  they show their names alone: Pi's lists carry no text of a session.
 - A question opens in Pi's Inbox, where its form is.
 - What you dismiss is yours alone and kept on this Pi.

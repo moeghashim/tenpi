@@ -10,6 +10,7 @@ import { messages } from "./messages.ts";
 import type { SessionRow } from "./queue.ts";
 import { ago, MINUTE, SECOND, useNow } from "./use-now.ts";
 import { useRun } from "./use-run.ts";
+import { SessionLine, SessionTile, useWords } from "./words.ts";
 
 type ListProps = {
 	/** The rows to show, of `list`'s. */
@@ -43,6 +44,7 @@ export function Working({ rows, list, places, projectOf }: ListProps) {
 function AtWork({ row, href, project }: { readonly row: SessionRow; readonly href: string; readonly project: string }) {
 	const { t, locale } = useMessages(messages);
 	const now = useNow(SECOND);
+	const words = useWords();
 	const work = useRun(row.row, "busy")?.work;
 	const seconds = work === undefined ? undefined : Math.max(0, Math.floor((now - work.startedAt) / SECOND));
 	const step = work?.step;
@@ -55,7 +57,13 @@ function AtWork({ row, href, project }: { readonly row: SessionRow; readonly hre
 	return (
 		<li>
 			<a className={styles.row} data-pickup-working={row.row} href={href}>
-				<Busy />
+				{words ? (
+					<SessionTile id={row.row} working>
+						<Busy />
+					</SessionTile>
+				) : (
+					<Busy />
+				)}
 				<span className={styles.two}>
 					<span className={styles.name}>{row.name}</span>
 					<span className={styles.about}>
@@ -94,14 +102,26 @@ function Busy() {
 export function Earlier({ rows, list, places, projectOf }: ListProps) {
 	const { t, locale } = useMessages(messages);
 	const now = useNow(MINUTE);
+	const words = useWords();
 	const { shown, more } = usePart(rows, list, AT_REST);
 	if (rows.length === 0) return null;
 	return (
 		<Part all={places.coding} more={more} title={t("earlier")}>
 			{shown.map((row) => (
 				<li key={row.row}>
-					<a className={styles.row} data-pickup-earlier={row.row} href={places.session(row.row)}>
+					<a
+						className={styles.row}
+						data-pickup-earlier={row.row}
+						data-words={words ? "" : undefined}
+						href={places.session(row.row)}
+					>
+						<SessionTile className={styles.tile} id={row.row} />
 						<span className={styles.name}>{row.name}</span>
+						{words && row.attention !== "failed" ? (
+							<span className={styles.words}>
+								<SessionLine row={row} />
+							</span>
+						) : null}
 						<span className={styles.project}>{projectOf(row)}</span>
 						{row.attention === "failed" ? <span className={styles.failed}>{t("failed")}</span> : null}
 						<span className={styles.end}>{ago(row.touchedAt, now, locale) ?? t("justNow")}</span>
