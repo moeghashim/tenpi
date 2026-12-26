@@ -1,7 +1,7 @@
 {
 	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
 	"name": "tenpi.pickup",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"title": "Tenpi Pick Up",
 	"description": "A start screen that opens on what waits for you: questions, new answers and failures one at a time, the agents at work, and what you did earlier."
 }

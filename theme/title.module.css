@@ -1,0 +1,91 @@
+/* The session's name in the title bar (title.tsx): in the bar's own type, on its middle, its fill only under a pointer. */
+
+.name {
+	min-inline-size: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.press,
+.edit {
+	box-sizing: border-box;
+	block-size: 1.625rem;
+	margin: 0;
+	border: 1px solid transparent;
+	border-radius: 0.4375rem;
+	padding: 0 0.5rem;
+	background: none;
+	color: var(--semantic-color-text-primary);
+	font: inherit;
+	letter-spacing: inherit;
+	line-height: 1.5rem;
+}
+
+.press {
+	cursor: text;
+}
+
+@media (hover: hover) {
+	.press:hover {
+		background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	}
+}
+
+.press:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-halo);
+	outline-offset: -1px;
+}
+
+.edit {
+	position: relative;
+	display: inline-block;
+	min-inline-size: 6rem;
+	max-inline-size: min(32rem, 100%);
+	border-color: var(--semantic-color-border-edge);
+	background: light-dark(#ffffff, #242426);
+}
+
+.edit:has([aria-invalid="true"]) {
+	border-color: var(--semantic-color-text-negative);
+}
+
+.measure {
+	display: block;
+	overflow: hidden;
+	visibility: hidden;
+	white-space: pre;
+}
+
+.field {
+	position: absolute;
+	inset: 0;
+	box-sizing: border-box;
+	inline-size: 100%;
+	margin: 0;
+	border: 0;
+	padding: 0 0.5rem;
+	background: none;
+	color: inherit;
+	font: inherit;
+	letter-spacing: inherit;
+	outline: none;
+}
+
+/* The title's line, on the bar's middle: Pi sets it on the baseline of a smaller type, which put it 2px low. */
+:root:is([data-tenpi-theme], [data-soft-theme]) [data-title-bar-title] > :has(> h1) {
+	align-items: center;
+	overflow: visible;
+}
+
+:root:is([data-tenpi-theme], [data-soft-theme]) [data-title-bar-title] > :has(> h1)::before {
+	content: none;
+}
+
+:root:is([data-tenpi-theme], [data-soft-theme]) [data-title-bar-title] h1 {
+	align-items: center;
+	overflow: visible;
+	font-size: var(--semantic-typography-ui-primary-font-size);
+	font-weight: 500;
+	line-height: var(--semantic-typography-ui-primary-line-height);
+}

@@ -1,7 +1,7 @@
 {
 	"name": "tenpi",
-	"version": "1.5.0",
-	"description": "Two themes for Pi Roam, a start screen, subagents in detail, rings for your Claude and Codex plan limits, and steady scrolling.",
+	"version": "1.6.0",
+	"description": "Two themes for Pi Roam, a start screen, subagents in detail and rings for your Claude and Codex plan limits.",
 	"keywords": [
 		"pi-roam",
 		"pi-roam-plugin",
@@ -16,28 +16,23 @@
 		"node": ">=26.15.1"
 	},
 	"peerDependencies": {
-		"@earendil-works/pi-roam": "^1.10.0"
+		"@earendil-works/pi-roam": "^1.12.0"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.3.5",
-		"@earendil-works/pi-roam": "1.11.0",
-		"@testing-library/dom": "10.4.2",
-		"@testing-library/user-event": "14.6.14",
+		"@earendil-works/pi-roam": "1.12.0",
 		"@types/node": "22.19.19",
-		"jsdom": "31.0.1",
 		"typescript": "7.1.1-rc"
 	},
 	"scripts": {
 		"format": "biome check --write .",
 		"check": "tsc -p . && biome check --error-on-warnings . && pi-roam plugin check .",
-		"test:page": "node --disable-warning=ExperimentalWarning --import @earendil-works/pi-roam/v1/testing/page --test --test-timeout=120000 --test-force-exit \"theme/test/*.test.tsx\" \"pickup/test/*.test.tsx\" \"agents/test/*.test.tsx\"",
-		"test": "node --disable-warning=ExperimentalWarning --import @earendil-works/pi-roam/v1/testing/register --test \"limits/test/*.test.ts\" \"pickup/test/*.test.ts\" \"agents/test/*.test.ts\""
+		"test": "node --disable-warning=ExperimentalWarning --import @earendil-works/pi-roam/v1/testing/register --test \"*/test/*.test.ts\""
 	},
 	"chord": {
 		"plugins": [
 			"theme",
 			"limits",
-			"scroll",
 			"pickup",
 			"agents"
 		]

@@ -1,7 +1,7 @@
 {
 	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
 	"name": "tenpi.limits",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"title": "Tenpi Limits",
 	"description": "Rings at the sidebar's foot: how much of your Claude and Codex plans is used, and when it starts again."
 }

@@ -54,11 +54,13 @@ export const Key = str<ConversationKey>({ max: 20, pattern: "^[1-9][0-9]*$" });
 
 const Machine = str<MachineId>({ min: 1, max: 200 });
 
+const Thinking = oneOf("off", "minimal", "low", "medium", "high", "xhigh", "max");
+
 export const ModelOrNull = union([
 	obj({
 		provider: str({ max: 200 }),
 		model: str({ max: 200 }),
-		thinking: oneOf("off", "minimal", "low", "medium", "high", "xhigh", "max"),
+		thinking: Thinking,
 	}),
 	nul(),
 ]);
@@ -134,6 +136,7 @@ const ModelInfo = obj({
 	model: Model,
 	name: str(),
 	reasoning: bool(),
+	thinkingLevels: arr(Thinking),
 	contextWindow: num(),
 	cost: obj({ input: num(), output: num(), cacheRead: num(), cacheWrite: num() }),
 });
@@ -143,7 +146,7 @@ const Query = opt(str({ max: 200 }));
 
 /** The model providers a workspace's sessions may use. */
 export const SessionModels = providers.remote("session-models", {
-	version: 1,
+	version: 2,
 	params: { workspace: WorkspaceId, agents: oneOf("own", "new") },
 	hostAddress: () => Server(),
 	admission: obj({}),
@@ -172,7 +175,7 @@ export const SessionModels = providers.remote("session-models", {
 
 /** One model provider's models. */
 export const ProviderModels = providers.remote("model-provider-models", {
-	version: 1,
+	version: 2,
 	params: { provider: Provider },
 	hostAddress: () => Server(),
 	admission: obj({}),

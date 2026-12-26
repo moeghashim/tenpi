@@ -1,0 +1,85 @@
+/* The pictures of a sent message (sent-pictures.tsx): a row under its words, each in its own shape, at one height. */
+
+.row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	min-inline-size: 0;
+	margin-block: 0.5rem 0.25rem;
+}
+
+.row:not(:has(button)) {
+	display: none;
+}
+
+.place {
+	min-inline-size: 0;
+	max-inline-size: 100%;
+}
+
+.place:empty {
+	display: none;
+}
+
+.picture {
+	display: block;
+	max-inline-size: 100%;
+	margin: 0;
+	border: 0;
+	border-radius: 0.625rem;
+	padding: 0;
+	overflow: hidden;
+	background: light-dark(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.08));
+	box-shadow: 0 0 0 1px light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.14));
+	cursor: zoom-in;
+	transition: box-shadow 120ms;
+}
+
+.picture[data-loading] {
+	inline-size: 14rem;
+	block-size: 9rem;
+}
+
+.picture > img {
+	display: block;
+	inline-size: auto;
+	max-inline-size: 100%;
+	block-size: auto;
+	max-block-size: 11rem;
+}
+
+@media (hover: hover) {
+	.picture:hover {
+		box-shadow: 0 0 0 2px light-dark(#a99cf0, #6d63b5);
+	}
+}
+
+.picture:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-halo);
+	outline-offset: 2px;
+}
+
+/* The chip the picture stands for: out of sight, still pressed by it and still copied. */
+:root [data-transcript-user] [data-mention-look][data-tenpi-pictured] {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	pointer-events: none;
+}
+
+/* Several stand side by side, smaller. */
+.row:has(> .place:not(:empty) ~ .place:not(:empty)) {
+	.picture > img {
+		max-inline-size: 18rem;
+		block-size: 7.5rem;
+		object-fit: cover;
+		object-position: 0 0;
+	}
+
+	.picture[data-loading] {
+		inline-size: 12rem;
+		block-size: 7.5rem;
+	}
+}

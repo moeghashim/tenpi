@@ -1,3 +1,9 @@
+## [1.0.1]
+
+### Fixed
+
+- Models show by their names again in Pi Roam 1.12.
+
 ## [1.0.0]
 
 ### Added

@@ -1,3 +1,12 @@
+## [1.6.0]
+
+Needs Pi Roam 1.12.
+
+### Added
+
+- The pictures of a sent message show under its words; a press opens one.
+- The session's name in the title bar, on the bar's middle: a press renames it.
+
 ## [1.4.0]
 
 ### Added

@@ -11,6 +11,8 @@ import { PreferenceChoice, type PreferenceControlProps } from "./pi.web.ts";
 import { ColorTheme, type ColorThemeValue } from "./preferences.ts";
 import { redrawIcons } from "./redraw-icons.ts";
 import { ATTRIBUTES, remember, remembered } from "./remembered.ts";
+import { SentPictures } from "./sent-pictures.tsx";
+import { wears } from "./theme-now.ts";
 import { showThumbnails } from "./thumbnails.ts";
 import "./activity.module.css";
 import "./composer-press.module.css";
@@ -54,6 +56,7 @@ export function ColorThemeHold() {
 	useLayoutEffect(() => (theme === "pi" ? undefined : scrollPastActivity()), [theme]);
 	useLayoutEffect(() => (theme === "pi" ? undefined : pressWritesInComposer()), [theme]);
 	useLayoutEffect(() => (theme === "pi" ? undefined : showThumbnails()), [theme]);
+	useLayoutEffect(() => wears(theme), [theme]);
 	const drawn = theme !== "pi";
 	useLayoutEffect(() => (drawn ? redrawIcons() : undefined), [drawn]);
 	const { t } = useMessages(messages);
@@ -72,7 +75,7 @@ export function ColorThemeHold() {
 			for (const name of Object.keys(words)) style.removeProperty(name);
 		};
 	}, [theme, t]);
-	return null;
+	return drawn ? <SentPictures /> : null;
 }
 
 /**

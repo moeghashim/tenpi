@@ -17,8 +17,8 @@ const InterfaceParts: typeof Harness.InterfaceHarnessParts = plugin("pi.harness"
 });
 const MODEL_PROVIDER: (typeof ModelProvider)["identity"] = {
 	name: "pi.providers.model-provider" as (typeof ModelProvider)["name"],
-	version: 1,
-	fingerprint: "aaa780415a439bf4",
+	version: 2,
+	fingerprint: "cf6ad0051e1e8428",
 };
 
 /** How often a worker looks whether limits are due (the server says, for all workers together). */

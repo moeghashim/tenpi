@@ -6,6 +6,7 @@
 // Bachelder's Threads (both MIT, see THIRD-PARTY-NOTICES.md).
 
 import {
+	arr,
 	bool,
 	EpochMs,
 	listOf,
@@ -29,18 +30,20 @@ export const tick = messages.message("tick");
 /** A conversation's key. */
 export const Key = str<ConversationKey>({ max: 20, pattern: "^[1-9][0-9]*$" });
 
+const Thinking = oneOf("off", "minimal", "low", "medium", "high", "xhigh", "max");
+
 export const ModelOrNull = union([
 	obj({
 		provider: str({ max: 200 }),
 		model: str({ max: 200 }),
-		thinking: oneOf("off", "minimal", "low", "medium", "high", "xhigh", "max"),
+		thinking: Thinking,
 	}),
 	nul(),
 ]);
 
 /** One model provider's models, for their names. */
 export const ProviderModels = plugin("pi.providers").remote("model-provider-models", {
-	version: 1,
+	version: 2,
 	params: { provider: str<ProviderId>() },
 	hostAddress: () => Server(),
 	admission: obj({}),
@@ -57,6 +60,7 @@ export const ProviderModels = plugin("pi.providers").remote("model-provider-mode
 				model: str<ModelId>(),
 				name: str(),
 				reasoning: bool(),
+				thinkingLevels: arr(Thinking),
 				contextWindow: num(),
 				cost: obj({ input: num(), output: num(), cacheRead: num(), cacheWrite: num() }),
 			}),

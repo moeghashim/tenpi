@@ -13,9 +13,6 @@ Two themes for [Pi Roam](https://pi.dev/roam), each in light and dark, with a la
 Beside them comes **Tenpi Limits**: a ring at the sidebar's foot for each Claude and Codex subscription you use in Pi, with
 how much of it is used and when it starts again. It is a plugin of its own, so you can turn it off and keep the themes.
 
-And **Tenpi Steady Scroll**, also its own plugin: it keeps your place as you scroll up a long chat in the Mac app and
-Safari 27, where Pi can jump to the start ([scroll/README.md](scroll/README.md)).
-
 **Tenpi Pick Up** is a start screen beside Pi's Home. It opens on what waits for you, one card at a time: questions, new
 answers and failures. Below are the agents at work and your earlier sessions. Open it with ⌘K, **Switch app**, and turn on
 **Start Pi here** to start with it. It works with every theme ([pickup/README.md](pickup/README.md)).
@@ -45,7 +42,8 @@ With either theme on:
 - Subagents show as a small card, each with a robot in the color of its state.
 - A question from an agent is a card with rows to press; a file you sent is its icon and name.
 - The agent's steps show as cards. A click opens them, and scrolling over one moves the chat.
-- A picture you attach shows itself in the message box.
+- A picture shows itself in the message box, and under your message once sent.
+- With the sidebar put away, press the session's name in the title bar to rename it.
 - A click anywhere in the message box puts the cursor in it.
 - Menus are wider, with roomier rows.
 
@@ -86,7 +84,6 @@ layout; the colors and type stay.
 | `theme/icons.ts`, `redraw-icons.ts` | The icons, by the shape Pi draws |
 | `theme/pi.ts`, `pi.web.ts` | Pi's own parts, by their names |
 | `limits/` | The rings |
-| `scroll/` | Steady scrolling |
 | `pickup/` | The start screen |
 | `agents/` | The subagents in detail |
 
@@ -100,7 +97,6 @@ npm install --ignore-scripts
 npm run format
 npm run check
 npm test
-npm run test:page
 ```
 
 ## License
