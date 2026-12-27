@@ -3,7 +3,8 @@
  * Everywhere: the composer in one row, the figures' line under it, the messages, the pill tabs.
  * On a desktop with the sidebar open (`[data-coding-app="desktop"]`): the frame and the panel, the sidebar's head
  * (mark, New, Search, the things switch) and its foot. Collapsed, the sidebar keeps Pi's compact column.
- * In the desktop apps, which draw a title bar of their own, all of it stands below that bar. */
+ * In the desktop apps the window's top row is the app's controls' (app-window.module.css): the sidebar's head stands
+ * below it. */
 
 /* ---- The composer: +, the text and Send in one row, on a raised field ---- */
 
@@ -188,7 +189,7 @@
 }
 
 :root[data-soft-theme] [data-coding-sidebar]:not([data-collapsed]) [data-coding-title-row] {
-	block-size: 0;
+	block-size: var(--tenpi-row, 0px);
 }
 
 :root[data-soft-theme] [data-coding-sidebar]:not([data-collapsed]) [data-coding-rail-scroll] {
@@ -277,7 +278,7 @@
 /* The mark, home, at the head's start. */
 :root[data-soft-theme] [data-coding-sidebar]:not([data-collapsed]) [data-coding-pi-mark] {
 	position: absolute;
-	inset-block-start: calc((var(--soft-head) - 1.5rem) / 2);
+	inset-block-start: calc(var(--tenpi-row, 0px) + (var(--soft-head) - 1.5rem) / 2);
 	inset-inline-start: 1rem;
 	z-index: 3;
 	display: flex;
@@ -296,7 +297,7 @@
 /* The things switch, named by what it shows. */
 :root[data-soft-theme] [data-coding-sidebar]:not([data-collapsed]) [data-coding-things-switch] {
 	position: absolute;
-	inset-block-start: calc(var(--soft-head) + 2.75rem);
+	inset-block-start: calc(var(--tenpi-row, 0px) + var(--soft-head) + 2.75rem);
 	inset-inline-end: 0.875rem;
 	z-index: 3;
 	flex-direction: row-reverse;
@@ -366,7 +367,7 @@
 :root[data-soft-theme]
 	[data-coding-sidebar]:not([data-collapsed]):has([data-coding-rail] > * > [role="tablist"])
 	[data-coding-things-switch] {
-	inset-block-start: calc(var(--soft-head) + 2.625rem);
+	inset-block-start: calc(var(--tenpi-row, 0px) + var(--soft-head) + 2.625rem);
 }
 
 :root[data-soft-theme]
@@ -397,16 +398,76 @@
 	color: var(--semantic-color-text-secondary);
 }
 
-/* The desktop apps draw a title bar of their own over the page, its controls (the window's buttons, Back and Forward,
- * the Pi's switcher) reaching past the sidebar: the bar is part of the frame, and the sidebar and the panel stand below
- * it. The account and the notices stay at its end. */
-:root[data-soft-theme] [data-frame]:has([data-coding-app="desktop"]) > header:not([data-top-bar="row"]) {
-	border-color: transparent;
-	background: var(--soft-frame);
+/* The desktop apps draw their controls in the window's top row. The panel beside the sidebar reaches up into it, as far
+ * from the window's top as from its other edges, the tabs still on the controls' line. */
+:root[data-soft-theme][data-tenpi-window="row"] [data-coding-app="desktop"] > main {
+	--title-row-block-size: calc(var(--tenpi-row) - 0.5rem);
+
+	margin-block-start: 0.25rem;
 }
 
-:root[data-soft-theme] [data-frame]:not([data-bar="row"]) [data-coding-sidebar]:not([data-collapsed]) {
+:root[data-soft-theme][data-tenpi-window="row"] [data-title-row="up"] [data-pane-tabs][data-top-band] {
+	padding-block: 0;
+	padding-right: calc(var(--band-clear-right, 0px) + 0.5rem);
+}
+
+:root[data-soft-theme][data-tenpi-window="row"] [data-coding-sidebar]:not([data-collapsed]) {
 	--soft-head: 2.5rem;
+}
+
+/* With the sidebar put away the controls reach past it: their row is the frame's, the name and the tabs on it, and the
+ * panel starts below. The main area holds both, so the panel is drawn in it, its upper corners over what scrolls. */
+:root[data-soft-theme][data-tenpi-window="row"] [data-coding-sidebar][data-collapsed] {
+	background: var(--soft-frame);
+	border-image: none;
+}
+
+:root[data-soft-theme][data-tenpi-window="row"] [data-coding-sidebar][data-collapsed] ~ main {
+	--title-row-block-size: var(--tenpi-row);
+
+	position: relative;
+	isolation: isolate;
+	margin-block-start: 0;
+	border-start-start-radius: 0;
+	border-start-end-radius: 0;
+	background: none;
+	box-shadow: none;
+}
+
+:root[data-soft-theme][data-tenpi-window="row"] [data-coding-sidebar][data-collapsed] ~ main::before {
+	position: absolute;
+	z-index: -1;
+	inset: var(--tenpi-row) 0 0;
+	border-radius: 0.875rem;
+	background: var(--semantic-color-background-canvas);
+	content: "";
+}
+
+:root[data-soft-theme][data-tenpi-window="row"] [data-coding-sidebar][data-collapsed] ~ main::after {
+	position: absolute;
+	z-index: 2;
+	inset: var(--tenpi-row) 0 0;
+	border: 1px solid light-dark(#e2e2e3, #2a2a2d);
+	border-radius: 0.875rem;
+	/* The frame in the corners alone: a shadow cut at the panel's box. */
+	box-shadow: 0 0 0 0.5rem var(--soft-frame);
+	clip-path: inset(0);
+	content: "";
+	pointer-events: none;
+}
+
+:root[data-soft-theme][data-tenpi-window="row"]
+	[data-coding-sidebar][data-collapsed]
+	~ main
+	[data-pane-tabs][data-top-band]::after {
+	content: none;
+}
+
+:root[data-soft-theme][data-tenpi-window="row"]
+	[data-coding-sidebar][data-collapsed]
+	~ main
+	[data-pane-divider][data-top-band] {
+	margin-block-start: 0;
 }
 
 :root[data-soft-theme] [data-coding-sidebar][data-collapsed] [data-coding-rail-foot] {

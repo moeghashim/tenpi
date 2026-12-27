@@ -49,7 +49,8 @@ With either theme on:
 - A question from an agent is a card with rows to press; a file you sent is its icon and name.
 - The agent's steps show as cards. A click opens them, and scrolling over one moves the chat.
 - A picture shows itself in the message box, and under your message once sent.
-- With the sidebar put away, press the session's name in the title bar to rename it.
+- In the Mac app the window has no bar of its own: its buttons stand on the sidebar's top and the tabs beside them.
+- With the sidebar put away, press the session's name at the window's top to rename it.
 - A click anywhere in the message box puts the cursor in it.
 - Menus are wider, with roomier rows.
 
@@ -62,7 +63,8 @@ no ring. More in [limits/README.md](limits/README.md).
 
 ## Credit
 
-The last words in the sidebar, the sessions' tiles and the way both fit into Pi's rows come from
+The last words in the sidebar, the sessions' tiles, the way both fit into Pi's rows and the Mac app's window without a
+bar of its own come from
 [Beautiful Roam](https://github.com/mertdeveci5/beautifulroam) by [Mert Deveci](https://github.com/mertdeveci5).
 
 The rings, the way the icons are redrawn and the way around a Pi builder bug come from
@@ -88,6 +90,7 @@ layout; the colors and type stay.
 | --- | --- |
 | `theme/theme*`, `design*`, `window*` | Tenpi: colors, type and shapes, the top of the window |
 | `theme/soft*` | Tenpi Soft: colors and type, the layout |
+| `theme/app-window*` | The top of the window in the Mac and Windows apps |
 | `theme/activity*`, `composer-press*`, `details*`, `menus*`, `thumbnails*` | What both share |
 | `theme/fonts*`, `subagents*`, `robot.svg` | The fonts; the subagents' list |
 | `theme/icons.ts`, `redraw-icons.ts` | The icons, by the shape Pi draws |

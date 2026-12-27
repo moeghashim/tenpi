@@ -1,0 +1,99 @@
+/* The Mac and Windows apps' window has no bar of its own (app-window.ts): the app's controls stand on the sidebar's
+ * top, and the pane beside it reaches the top of the window, its tabs on the controls' line.
+ *
+ * After look/app-window.css of Beautiful Roam (https://github.com/mertdeveci5/beautifulroam), MIT, Copyright (c) 2026
+ * Mert Deveci. Where the app's controls are is the app's to say (`--titlebar-area-*`, Pi's host bridge); the sides are
+ * the window's own, left and right, whatever the writing direction. */
+
+/* ---- Under a bar, everything but the coding app: the bar is a part of the page ---- */
+
+:root[data-tenpi-window="bar"] [data-frame] > [data-top-bar]:not(:has(+ main [data-coding-app])) {
+	border-color: transparent;
+}
+
+/* A dialog stays below the app's controls, which stand over everything the page draws. */
+@media (width >= 48rem) {
+	:root[data-tenpi-window] [data-base-ui-portal] > :has(> [role="dialog"], > [role="alertdialog"]) {
+		--below: calc(var(--titlebar-area-y, 0px) + var(--titlebar-area-height, 0px));
+
+		inset-block-start: var(--below);
+
+		/* Your settings: as tall as the window lets it. */
+		> [data-me] {
+			max-block-size: calc(100dvh - var(--below) - 1rem);
+		}
+	}
+}
+
+/* ---- The row the coding app shares ---- */
+
+/* As tall as the app's own; without one (a full screen that put it away) as tall as Pi's least. */
+:root[data-tenpi-window="row"] [data-frame] {
+	--tenpi-row: max(44px, var(--titlebar-area-height, 0px));
+}
+
+:root[data-tenpi-window="row"] [data-frame] > [data-top-bar="desktop"] {
+	position: absolute;
+	inset-block-start: var(--titlebar-area-y, 0px);
+	inset-inline: 0;
+	justify-content: flex-end;
+	block-size: var(--tenpi-row);
+	min-block-size: 0;
+	margin-block-start: 0;
+	border: 0;
+	padding-right: max(1.5rem, calc(100% - var(--titlebar-area-x, 0px) - var(--titlebar-area-width, 100%)));
+	background: none;
+	/* What lies under it answers the pointer: the tabs, and the free parts the window drags from. */
+	pointer-events: none;
+}
+
+:root[data-tenpi-window="row"] [data-top-bar="desktop"]:dir(rtl) {
+	flex-direction: row-reverse;
+}
+
+:root[data-tenpi-window="row"] [data-top-bar="desktop"] > [data-title-bar-slot] {
+	pointer-events: auto;
+}
+
+:root[data-tenpi-window="row"] [data-top-bar="desktop"] > [data-title-bar-slot="end"] {
+	margin-inline-start: 0;
+}
+
+/* The session's name, with the sidebar put away: right after the app's controls, only as wide as its words, so the
+ * tabs come after it. */
+:root[data-tenpi-window="row"] [data-top-bar="desktop"] > [data-title-bar-slot="title"] {
+	flex: 0 1 auto;
+	max-inline-size: min(20rem, 38%);
+	margin-right: auto;
+	container-type: normal;
+}
+
+/* The page starts at the row's top. */
+:root[data-tenpi-window="row"] [data-frame] > [data-top-bar="desktop"] + main {
+	margin-block-start: var(--titlebar-area-y, 0px);
+}
+
+/* Pi's own spacers take the row's height at the sidebar's top and over a screen, and the window drags from them. */
+:root[data-tenpi-window="row"] [data-coding-app="desktop"] {
+	--title-row-block-size: var(--tenpi-row);
+}
+
+/* The app's controls stand on the sidebar where it is on their side. */
+:root[data-tenpi-window="row"] [data-coding-sidebar]:not([data-collapsed]):dir(ltr) {
+	min-inline-size: max(calc(14rem + var(--semantic-dimension-space-padding-x-large)), var(--titlebar-area-x, 0px));
+}
+
+/* The tabs in the middle of the row, which is the app's controls' own. */
+:root[data-tenpi-window="row"] [data-title-row="up"] [data-pane-tabs][data-top-band] {
+	padding-block: max(0px, (var(--title-row-block-size) - var(--tab-height)) / 2);
+}
+
+/* ---- The sidebar put away, narrower than the app's controls: one row over the window, from edge to edge ---- */
+
+:root[data-tenpi-window="row"] [data-coding-sidebar][data-collapsed] {
+	padding-block-start: 0;
+}
+
+:root[data-tenpi-window="row"] [data-coding-sidebar][data-collapsed] > [data-coding-title-row] {
+	margin-block-end: var(--semantic-dimension-space-gap-small);
+}

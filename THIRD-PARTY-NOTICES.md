@@ -72,7 +72,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-In `words/`, the plain line of a message (`plain.ts`), the worker that reports it (`worker.ts`), the tiles (`tile-of.ts`, `tile.tsx`, `tile.module.css`) and the row laid out as one grid (`rail.ts`, `rail-line.module.css`) are adapted from [Beautiful Roam](https://github.com/mertdeveci5/beautifulroam):
+In `words/`, the plain line of a message (`plain.ts`), the worker that reports it (`worker.ts`), the tiles (`tile-of.ts`, `tile.tsx`, `tile.module.css`) and the row laid out as one grid (`rail.ts`, `rail-line.module.css`) are adapted from [Beautiful Roam](https://github.com/mertdeveci5/beautifulroam), and so are `theme/app-window.module.css` and the imitated Mac app in `theme/test/app-window.test.ts`:
 
 MIT License
 

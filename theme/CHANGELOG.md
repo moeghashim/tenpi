@@ -1,3 +1,11 @@
+## [1.8.0]
+
+### Changed
+
+- In the Mac and Windows apps the window has no title bar of its own: the app's buttons stand on the sidebar's top, and
+  the chat's tabs share their line. With the sidebar put away the session's name stands between them.
+- Dialogs open below the app's buttons there.
+
 ## [1.6.1]
 
 ### Fixed

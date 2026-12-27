@@ -38,6 +38,9 @@
 }
 
 .edit {
+	/* The window never drags from it (app-window.module.css), its edge too. */
+	--app-region: no-drag;
+
 	position: relative;
 	display: inline-block;
 	min-inline-size: 6rem;

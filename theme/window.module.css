@@ -1,16 +1,5 @@
-/* Tenpi's window at its top: the title bar, the sidebar and the tabs read as one frame, their rows on one line.
- * The desktop apps draw a title bar over the page; it takes the sidebar's fill, and one hairline parts both from the
- * session. In a browser the tabs stand in the window's top row and there is no such bar. */
-
-:root[data-tenpi-theme] [data-frame]:has([data-coding-app="desktop"]) > header:not([data-top-bar="row"]) {
-	padding-right: 1.5rem;
-	border-color: transparent;
-	background: var(--semantic-color-background-surface);
-}
-
-:root[data-tenpi-theme] [data-frame]:not([data-bar="row"]) [data-coding-app="desktop"] > main {
-	border-block-start: 1px solid var(--semantic-color-border-secondary);
-}
+/* Tenpi's window at its top: the sidebar and the tabs read as one frame, their rows on one line. The desktop apps draw
+ * their controls over it: app-window.module.css makes the room. */
 
 /* The tabs' hairline runs through under the one in use, whose title is what marks it. */
 :root[data-tenpi-theme] [data-pane-tab][data-active] {
@@ -38,6 +27,31 @@
 	[data-coding-sidebar]:not([data-collapsed], :has([data-coding-rail] > * > [role="tablist"]))
 	> :has([data-coding-rail-scroll]) {
 	padding-block-start: 0.375rem;
+}
+
+/* In the desktop apps with the sidebar put away: the tabs' row runs over the sidebar too, under the app's controls, on
+ * one fill and one hairline. */
+:root[data-tenpi-theme][data-tenpi-window="row"] [data-coding-sidebar][data-collapsed] {
+	background:
+		linear-gradient(var(--semantic-color-border-secondary), var(--semantic-color-border-secondary)) 0
+		calc(var(--tenpi-row) - 1px) / 100% 1px no-repeat,
+		linear-gradient(var(--semantic-color-background-canvas), var(--semantic-color-background-canvas)) top / 100%
+		var(--tenpi-row) no-repeat,
+		var(--semantic-color-background-surface);
+	border-image: linear-gradient(
+			var(--semantic-color-background-canvas) var(--tenpi-row),
+			var(--semantic-color-border-secondary) var(--tenpi-row)
+		)
+		0 1;
+}
+
+:root[data-tenpi-theme][data-tenpi-window="row"]
+	[data-coding-sidebar][data-collapsed]
+	~ main
+	:is([data-coding-title-row], [data-title-row="down"]) {
+	background:
+		linear-gradient(var(--semantic-color-border-secondary), var(--semantic-color-border-secondary)) 0
+		calc(var(--tenpi-row) - 1px) / 100% 1px no-repeat;
 }
 
 /* The sidebar's foot level with the line under the message box. */

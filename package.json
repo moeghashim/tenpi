@@ -1,6 +1,6 @@
 {
 	"name": "tenpi",
-	"version": "1.7.0",
+	"version": "1.8.0",
 	"description": "Two themes for Pi Roam, a start screen, subagents in detail, the last words of each session, rings for your Claude and Codex plan limits, and steady scrolling.",
 	"keywords": [
 		"pi-roam",
