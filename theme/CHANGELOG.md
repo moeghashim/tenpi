@@ -1,3 +1,9 @@
+## [1.8.1]
+
+### Fixed
+
+- The dot on the tabs' "+" stands clear of it.
+
 ## [1.8.0]
 
 ### Changed

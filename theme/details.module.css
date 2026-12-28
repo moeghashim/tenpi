@@ -56,3 +56,12 @@
 	margin-inline-end: 0.375rem;
 	vertical-align: -0.1875rem;
 }
+
+/* The dot on a "+" that has something unopened behind it: clear of the smaller icon. */
+:root:is([data-tenpi-theme], [data-soft-theme]) [data-coding-add-unopened] {
+	translate: 0.1875rem -0.1875rem;
+}
+
+:root:is([data-tenpi-theme], [data-soft-theme]):dir(rtl) [data-coding-add-unopened] {
+	translate: -0.1875rem -0.1875rem;
+}
