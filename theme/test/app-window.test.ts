@@ -114,12 +114,12 @@ describe("the Mac app's window", { skip: BROWSER_SKIP, timeout: 90_000 }, () => 
 				await page.browser.wait(`document.querySelector('[data-title-row="up"]') !== null`);
 			});
 
-			it("has the sidebar under the app's controls and the tabs beside them, on their line", async () => {
+			it("has a narrow sidebar below the app's controls and the tabs beside them, on their line", async () => {
 				const { browser } = page;
 				const sidebar = await browser.box(SIDEBAR);
 				const search = await browser.box("[data-command-menu-button]");
 				const tab = await browser.box(TAB);
-				assert.ok(sidebar.width >= CONTROLS.width, `the sidebar is ${sidebar.width}px wide`);
+				assert.equal(sidebar.width, 272);
 				assert.ok(search.y >= CONTROLS.height, `Search is ${search.y}px down`);
 				assert.ok(tab.x >= CONTROLS.width, `the tabs start ${tab.x}px in`);
 				assert.ok(Math.abs(tab.y + tab.height / 2 - CONTROLS.height / 2) <= 1, "the tab's middle is the controls'");

@@ -78,9 +78,16 @@
 	--title-row-block-size: var(--tenpi-row);
 }
 
-/* The app's controls stand on the sidebar where it is on their side. */
-:root[data-tenpi-window="row"] [data-coding-sidebar]:not([data-collapsed]):dir(ltr) {
-	min-inline-size: max(calc(14rem + var(--semantic-dimension-space-padding-x-large)), var(--titlebar-area-x, 0px));
+/* Narrower than Pi's until the person drags its border, down to what its foot needs. The app's controls may reach past it:
+ * the tabs start after them all the same (app-window.ts). */
+:root[data-tenpi-window="row"] [data-coding-sidebar]:not([data-collapsed]) {
+	inline-size: var(--rail-width, 17rem);
+	min-inline-size: 16rem;
+}
+
+/* Its foot closer together, so what plugins add there (Tenpi Limits' rings) still fits. */
+:root[data-tenpi-window="row"] [data-coding-sidebar]:not([data-collapsed]) [data-coding-rail-foot] {
+	column-gap: 0.25rem;
 }
 
 /* The tabs in the middle of the row, which is the app's controls' own. */

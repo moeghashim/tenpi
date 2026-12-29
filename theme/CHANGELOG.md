@@ -1,3 +1,9 @@
+## [1.8.2]
+
+### Fixed
+
+- In the Mac and Windows apps the sidebar is narrower, and can be dragged narrower than the app's buttons.
+
 ## [1.8.1]
 
 ### Fixed
